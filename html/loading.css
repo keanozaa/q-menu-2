@@ -1,0 +1,95 @@
+BODY
+{
+	overflow: hidden;
+	margin: 0px;
+	background-color: #000;
+	color: #fff;
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Холст для волны на заднем плане */
+#asciiCanvas {
+	display: block;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+}
+
+#container
+{
+	position: absolute;
+	text-align: center;
+	left: 50%;
+	top: 45%;
+	margin-top: -120px;
+	margin-left: -150px;
+	width: 300px;
+	z-index: 2;
+}
+
+#logo
+{
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	margin-bottom: 1.25em;
+	max-width: 100%;
+}
+
+.server_info
+{
+	position: absolute;
+	bottom: 30px;
+	left: 30px;
+	display: inline-block;
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	background: rgba(0, 0, 0, 0.7);
+	border-radius: 6px;
+	padding: 20px;
+	padding-right: 30px;
+	visibility: hidden;
+	white-space: nowrap;
+	max-width: 90%;
+	box-sizing: border-box;
+	z-index: 2;
+	backdrop-filter: blur(5px);
+}
+
+.server_info.visible
+{
+	visibility: visible;
+}
+
+.server_info .text
+{
+	display: inline-block;
+	vertical-align: top;
+	max-width: 100%;
+	line-height: 32px;
+	font-size: large;
+}
+
+.server_info .text > div
+{
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+#serverName {
+	font-size: x-large;
+	font-weight: bold;
+}
+
+.server_info #mapimg
+{
+	width: 96px;
+	height: 96px;
+	background: #666;
+	margin-right: 16px;
+	float: left;
+	border-radius: 4px;
+	object-fit: cover;
+}
