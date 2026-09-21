@@ -14,12 +14,6 @@
 				<li><a ng-href="#/servers/" ng-Localize="'find_mp_game'"></a></li>
 
 				<li>&nbsp;</li>
-				<li><a ng-href="#/addons/" ng-Localize="'addons'"></a></li>
-				<li><a ng-href="#/dupes/" ng-Localize="'dupes'"></a></li>
-				<li><a ng-href="#/saves/" ng-Localize="'saves'"></a></li>
-				<li><a ng-href="#/demos/" ng-Localize="'demos'"></a></li>
-
-				<li>&nbsp;</li>
 				<li><a ng-click="MenuOption( this, 'OpenOptionsDialog')" ng-Localize="'options'"></a></li>
 
 				<li>&nbsp;</li>
@@ -33,10 +27,9 @@
 		</div>
 
 		<div class="news" ng-hide="NewsList.length == 0">
-			<div class="news_item" style="{{NewsItemBackground( CurrentNewsItem.HeaderImage )}}" ng-hide="HideNews">
+			<div class="news_item" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://i.pinimg.com/736x/5e/cf/43/5ecf43d1e2311db09aaf5585dd390610.jpg'); background-size: 100% 100%; background-repeat: no-repeat; background-position: center;" ng-hide="HideNews">
 				<div>
-					<span ng-click="OpenInSteam( CurrentNewsItem.Url )">{{CurrentNewsItem.Title}}</span>
-					<font>{{CurrentNewsItem.SummaryHtml}}</font>
+					<span ng-click="OpenInSteam( CurrentNewsItem.Url )">menu by azeroyangel</span>
 				</div>
 			</div>
 			<div class='news_buttons'>

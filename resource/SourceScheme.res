@@ -134,9 +134,9 @@ Scheme
 		ProgressBar.FgColor				"White"
 		ProgressBar.BgColor				"TransparentBlack"
 
-		PropertySheet.TextColor				"10 10 10 200"
-		PropertySheet.SelectedTextColor		"10 10 10 255"
-		PropertySheet.SelectedBgColor		"10 10 10 255"
+		PropertySheet.TextColor				"200 200 200 255"  
+		PropertySheet.SelectedTextColor		"255 255 255 255"   
+		PropertySheet.SelectedBgColor		"0 0 0 255"        
 		PropertySheet.TransitionEffectTime	"0.25"	// time to change from one tab to another
 		PropertySheet.BgColor				"Black"
 
@@ -486,7 +486,7 @@ Scheme
 			"1"
 			{
 				"name"		"Bahnschrift"
-				"tall"		"18"
+				"tall"		"16"
 				"weight"	"500"
 				"antialias" "1"
 			}

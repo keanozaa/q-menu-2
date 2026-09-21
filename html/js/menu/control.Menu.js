@@ -373,13 +373,25 @@ const gifList = [
     "https://i.pinimg.com/originals/68/9c/9c/689c9c215cfc7492ed7c64e6ccc1256c.gif",
     "https://i.pinimg.com/originals/36/cc/32/36cc321443a1c5b2bd759668bda0cbdb.gif",
     "https://i.pinimg.com/originals/62/07/c8/6207c8b0e5afff713d78e875828e6e26.gif",
-
     "https://i.pinimg.com/originals/8e/bf/ca/8ebfca2d1c99b8127921d4fc1f30e8ae.gif",
+
     "https://i.pinimg.com/originals/d1/96/46/d196463938585dde9b86bffc6cf27ee5.gif",
     "https://i.pinimg.com/originals/56/99/72/56997251efc58907f256159b2d8c3ae3.gif",
     "https://i.pinimg.com/originals/36/91/f7/3691f72bd4a1a9fe03021bc12842ea37.gif",
+    "https://i.pinimg.com/originals/8c/76/b8/8c76b8f7bcadd7d5ab17dcf2a56f6f53.gif",
 
-	"https://i.pinimg.com/originals/8c/76/b8/8c76b8f7bcadd7d5ab17dcf2a56f6f53.gif"
+    "https://i.pinimg.com/originals/42/6d/77/426d77da9c0c9cebc29e7ed35e4c585d.gif",
+    "https://i.pinimg.com/originals/c9/81/ce/c981cecb6aa58abdd1d819c7ef39b417.gif",
+
+    //"https://i.pinimg.com/originals/08/cf/48/08cf4863cd27f36a349f9734e1e48b33.gif",
+    "https://i.pinimg.com/originals/da/b6/3c/dab63cec43b22f79963db067bc9046f6.gif",
+    "https://i.pinimg.com/originals/7a/e4/bf/7ae4bf7f5bb567a1d86b619319145cb2.gif",
+
+
+
+    "https://i.pinimg.com/originals/a3/ca/a7/a3caa7d9deda71ad41b992299592690b.gif",
+    "https://i.pinimg.com/originals/9a/15/0f/9a150f4edf3aaa3b5ec417fc970c5372.gif",
+    //"https://i.pinimg.com/originals/85/d2/ab/85d2abbf0a3f7c82ab0de6e9ceec2c04.gif"
 ];
 
 let currentGifIndex = 0;
