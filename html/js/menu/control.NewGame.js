@@ -57,6 +57,9 @@ function ControllerNewGame( $scope, $element, $rootScope, $location, $filter )
 	setTimeout( function() {
 		var elem = document.querySelector( '.mapicon.selected' );
 		if ( elem ) elem.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+
+		var input = document.querySelector( 'input.search' );
+		if ( input ) { input.focus(); input.select(); }
 	}, 100 );
 
 	$scope.Players =

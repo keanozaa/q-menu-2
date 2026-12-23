@@ -81,6 +81,8 @@ function ControllerMain( $scope, $element, $rootScope )
 	{
 		lua.Run( "LoadNewsList()" );
 	}
+
+	if ( window.MenuBootDone ) setTimeout( window.MenuBootDone, 150 );
 }
 
 function UpdateNewsList( newslist, hide )

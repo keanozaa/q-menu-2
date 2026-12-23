@@ -336,8 +336,9 @@ WorkshopFiles.prototype.Changed = function()
 
 WorkshopFiles.prototype.RefreshDimensions = function()
 {
-	var w = Math.max( 180, $( "workshopcontainer" ).width() );
-	var h = Math.max( 180, $( "workshopcontainer" ).height() - 48 );
+	var box = document.querySelector( "workshopcontainer" );
+	var w = Math.max( 180, box ? box.clientWidth : 0 );
+	var h = Math.max( 180, box ? box.clientHeight - 48 : 0 );
 
 	var iconswide = Math.floor( w / 180 );
 	var iconstall = Math.floor( h / 180 );

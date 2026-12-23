@@ -9,6 +9,7 @@
 	<link rel="stylesheet" type="text/css" href="css/menu/NewGame.css" />
 	<link rel="stylesheet" type="text/css" href="css/menu/Servers.css" />
 	<link rel="stylesheet" type="text/css" href="css/Workshop.css" />
+	<link rel="stylesheet" type="text/css" href="css/menu/Radial.css" />
 
 	<script type="text/javascript" src="js/thirdparty/jquery.js"></script>
 	<script type="text/javascript" src="js/thirdparty/angular.js"></script>
@@ -32,10 +33,67 @@
 	<script type="text/javascript" src="js/menu/TestData.js"></script>
 	<script type="text/javascript" src="js/menu/TestServers.js"></script>
 	<script type="text/javascript" src="js/menu/TestWorkshop.js"></script>
+	<script type="text/javascript" src="js/menu/mainfx.js"></script>
+	<script type="text/javascript" src="js/menu/radialmenu.js"></script>
 
 </head>
 
 <body ng-app="MenuApp" ng-controller="MenuController">
+
+<div id="boot">
+	<div class="boot-box">
+		<div class="boot-title">angel-menu</div>
+		<pre id="bootLog"></pre>
+		<div class="boot-bar"><i></i></div>
+	</div>
+</div>
+
+<style>
+#boot{position:fixed;inset:0;z-index:99999;background:#07080a;color:#e8e8e8;font:13px/1.6 "Courier New",Courier,monospace;display:flex;align-items:center;justify-content:center;transition:opacity .35s}
+#boot.done{opacity:0;pointer-events:none}
+.boot-box{width:min(520px,80vw)}
+.boot-title{opacity:.4;letter-spacing:.32em;font-size:11px;margin-bottom:14px;text-transform:uppercase}
+#bootLog{margin:0;white-space:pre-wrap;min-height:110px}
+#bootLog .ok{color:#7fe08a}
+#bootLog .cur:after{content:"_";animation:bootblink 1s steps(1) infinite}
+@keyframes bootblink{50%{opacity:0}}
+.boot-bar{height:2px;background:rgba(255,255,255,.12);margin-top:16px;overflow:hidden}
+.boot-bar i{display:block;height:100%;width:30%;background:#e8e8e8;animation:bootslide 1.1s ease-in-out infinite}
+@keyframes bootslide{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+</style>
+
+<script>
+(function ()
+{
+	var steps = [ 'mount addons', 'start chromium', 'load interface', 'lua hooks', 'render menu' ];
+	var log = document.getElementById( 'bootLog' );
+	var i = 0, done = false;
+
+	function tick()
+	{
+		if ( done ) return;
+		if ( i >= steps.length ) { setTimeout( tick, 600 ); return; }
+		for ( var k = 0; k < log.children.length; k++ ) log.children[k].className = '';
+		var line = document.createElement( 'div' );
+		line.innerHTML = ( i < steps.length - 1 ? '<span class="ok">[ ok ]</span> ' : '[ .. ] ' ) + steps[i];
+		if ( i === steps.length - 1 ) line.className = 'cur';
+		log.appendChild( line );
+		i++;
+		setTimeout( tick, 380 );
+	}
+
+	window.MenuBootDone = function ()
+	{
+		if ( done ) return;
+		done = true;
+		var b = document.getElementById( 'boot' );
+		if ( b ) { b.className = 'done'; setTimeout( function () { if ( b.parentNode ) b.parentNode.removeChild( b ); }, 400 ); }
+	};
+
+	setTimeout( tick, 50 );
+	setTimeout( window.MenuBootDone, 20000 );
+})();
+</script>
 
 <div ng-view>
 
@@ -65,21 +123,21 @@
 		</div>
 		<div class="button smallicon" ng-click="TogglePopup('.kinect_settings')" ng-show="kinect.available"><img ng-src='img/kinect.png' loading="lazy"><span></span></div>
 		<div class="button smallicon hidelabel" ng-click="ToggleGames()"><img ng-src='img/games.png'><span ng-Localize="'games'"></span></div>
-		<div class="button smallicon" ng-click="ToggleLanguage()"><img style="margin-top: 9px;" ng-src='../resource/localization/{{Language}}.png'><span></span></div>
-		<div class="button bigicon" ng-click="ToggleGamemodes()"><img ng-src='../gamemodes/{{Gamemode}}/icon24.png'><span>{{GamemodeTitle}}</span></div>
+		<div class="button smallicon" ng-click="ToggleLanguage()"><img style="margin-top: 9px;" ng-src='asset://garrysmod/resource/localization/{{Language}}.png'><span></span></div>
+		<div class="button bigicon" ng-click="ToggleGamemodes()"><img ng-src='asset://garrysmod/gamemodes/{{Gamemode}}/icon24.png'><span>{{GamemodeTitle}}</span></div>
 	</div>
 
 </div>
 
 <ul class="gamemode_list popup">
 	<li ng-repeat="gm in Gamemodes|filter:{menusystem:true}|orderBy:'name'" ng-click="SelectGamemode( gm )">
-		<img ng-src='../gamemodes/{{gm.name}}/icon24.png' loading="lazy"><span>{{gm.title}}</span>
+		<img ng-src='asset://garrysmod/gamemodes/{{gm.name}}/icon24.png' loading="lazy"><span>{{gm.title}}</span>
 	</li>
 </ul>
 
 <ul class="language_list popup">
 	<li ng-repeat="lang in Languages" ng-click="SelectLanguage( lang )">
-		<img ng-src='../resource/localization/{{lang}}.png' loading="lazy">
+		<img ng-src='asset://garrysmod/resource/localization/{{lang}}.png' loading="lazy">
 	</li>
 </ul>
 
@@ -92,7 +150,7 @@
 		<input type=checkbox ng-model="game.mounted" ng-show="game.installed" ng-change="GameMountChanged( game )"/>
 		<img src='img/notowned.png' ng-show="!game.owned" width="16" height="16" loading="lazy">
 		<img src='img/notinstalled.png' ng-show="game.owned && !game.installed" width="16" height="16" loading="lazy">
-		<img ng-src='../materials/games/16/{{game.folder}}.png' style="margin-left: 20px;" loading="lazy">
+		<img ng-src='asset://garrysmod/materials/games/16/{{game.folder}}.png' style="margin-left: 20px;" loading="lazy">
 		<span style="margin-left: 16px;">{{game.title}}</span>
 	</li>
 

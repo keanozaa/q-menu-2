@@ -1,0 +1,26 @@
+<div class="page radial-page" ng-controller="ControllerMain">
+
+	<div class="credit-wrap" id="creditWrap">
+		<a class="credit-toggle" id="creditToggle" href=""><span class="credit-tag">by keanozaa</span></a>
+		<div class="credit-panel" id="creditPanel">
+			<div class="credit-head">author</div>
+			<div class="credit-name">by <b>keanozaa</b><span class="credit-blink">_</span></div>
+			<a class="credit-link" href="https://github.com/keanozaa/q-menu-2"><span class="credit-arrow">&gt;</span> github / q-menu-2</a>
+			<a class="credit-link" href="https://t.me/nyktaza"><span class="credit-arrow">&gt;</span> telegram / nyktaza</a>
+		</div>
+	</div>
+
+	<div class="radial-menu" id="radialMenu">
+		<a class="radial-btn" data-slot="0" href="#/newgame/">new game</a>
+		<a class="radial-btn" data-slot="1" href="#/servers/">servers</a>
+		<a class="radial-btn" data-slot="2" href="#/addons/">addons</a>
+		<a class="radial-btn" data-slot="3" href="#/dupes/">dupes</a>
+		<a class="radial-btn radial-quit" data-slot="4" href="">quit</a>
+		<a class="radial-btn" data-slot="5" href="#/saves/">saves</a>
+		<a class="radial-btn" data-slot="6" href="#/demos/">demos</a>
+		<a class="radial-btn" data-slot="7" href="" ng-click="MenuOption($event,'OpenOptionsDialog')">options</a>
+		<a class="radial-btn radial-inner" data-inner="-90" href="" ng-show="InGame" ng-click="BackToGame()">resume</a>
+		<a class="radial-btn radial-inner" data-inner="90" href="" ng-show="InGame" ng-click="Disconnect()">disconnect</a>
+	</div>
+
+</div>

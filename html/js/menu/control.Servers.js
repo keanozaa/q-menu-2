@@ -557,7 +557,7 @@ function MissingGamemodeIcon( element )
 		return true;
 	}
 
-	element.src = "../gamemodes/base/icon24.png";
+	element.src = "asset://garrysmod/gamemodes/base/icon24.png";
 	return true;
 }
 

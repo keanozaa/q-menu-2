@@ -1,0 +1,196 @@
+.radial-page
+{
+	background: transparent;
+	pointer-events: none;
+}
+
+.radial-menu
+{
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 10;
+}
+
+.radial-btn
+{
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: inline-block;
+	margin: 0;
+	padding: 16px 24px;
+	border: none;
+	outline: none;
+	background: none;
+	box-shadow: none;
+	text-decoration: none;
+	color: rgba(255, 255, 255, 0.86);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 14px;
+	font-weight: normal;
+	line-height: 1;
+	letter-spacing: 1px;
+	white-space: nowrap;
+	text-align: center;
+	text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 2px 2px 0 #000;
+	-webkit-font-smoothing: none;
+	-webkit-user-select: none;
+	cursor: pointer;
+	pointer-events: auto;
+	transform: scale(1);
+	transition: transform 0.18s ease-out, color 0.18s ease-out, opacity 0.18s ease-out;
+	will-change: left, top, transform;
+	animation: radial-breathe 3.4s ease-in-out infinite;
+}
+
+.radial-btn:nth-child(1) { animation-delay: -0.0s; }
+.radial-btn:nth-child(2) { animation-delay: -0.34s; }
+.radial-btn:nth-child(3) { animation-delay: -0.68s; }
+.radial-btn:nth-child(4) { animation-delay: -1.02s; }
+.radial-btn:nth-child(5) { animation-delay: -1.36s; }
+.radial-btn:nth-child(6) { animation-delay: -1.70s; }
+.radial-btn:nth-child(7) { animation-delay: -2.04s; }
+.radial-btn:nth-child(8) { animation-delay: -2.38s; }
+.radial-btn:nth-child(9) { animation-delay: -2.72s; }
+.radial-btn:nth-child(10) { animation-delay: -3.06s; }
+
+@keyframes radial-breathe
+{
+	0%, 100% { opacity: 0.8; }
+	50% { opacity: 1; }
+}
+
+.radial-btn:hover
+{
+	color: #ffffff;
+	opacity: 1;
+	animation: none;
+	transform: scale(1.35);
+	transition: transform 0.09s cubic-bezier(0.2, 1.5, 0.4, 1), color 0.09s ease-out, opacity 0.09s ease-out;
+}
+
+#bg_overlay
+{
+	background: rgba(0, 0, 0, 0.55);
+}
+
+#boot{display:none!important}
+
+.credit-wrap
+{
+	position: fixed;
+	top: 24px;
+	left: 28px;
+	margin: 0;
+	padding: 0;
+	z-index: 30;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 12px;
+	line-height: 1.4;
+	letter-spacing: 0.08em;
+	text-align: left;
+	pointer-events: auto;
+}
+
+.credit-toggle
+{
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	color: rgba(255, 255, 255, 0.45);
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	outline: none;
+	font: inherit;
+	letter-spacing: 0.08em;
+	text-decoration: none;
+	text-shadow: none;
+	cursor: pointer;
+	transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.credit-toggle:hover,
+.credit-wrap.open .credit-toggle
+{
+	color: rgba(255, 255, 255, 0.95);
+	background: transparent;
+	border: none;
+	text-decoration: none;
+}
+
+.credit-panel
+{
+	position: absolute;
+	left: 0;
+	top: 28px;
+	text-align: left;
+	white-space: nowrap;
+	opacity: 0;
+	-webkit-transform: translateY(-4px);
+	transform: translateY(-4px);
+	pointer-events: none;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.credit-wrap.open .credit-panel
+{
+	opacity: 1;
+	-webkit-transform: translateY(0);
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+.credit-panel .credit-head
+{
+	color: rgba(255, 255, 255, 0.3);
+	font-size: 11px;
+	margin-bottom: 4px;
+}
+
+.credit-panel .credit-name
+{
+	font-size: 13px;
+	color: rgba(255, 255, 255, 0.95);
+	margin-bottom: 8px;
+}
+
+.credit-panel .credit-name b
+{
+	font-weight: normal;
+}
+
+.credit-panel .credit-blink
+{
+	animation: credit-blink 1s steps(1) infinite;
+}
+
+@keyframes credit-blink { 50% { opacity: 0; } }
+
+.credit-panel .credit-link
+{
+	display: block;
+	padding: 2px 0;
+	color: rgba(255, 255, 255, 0.45);
+	text-decoration: none;
+	cursor: pointer;
+	transition: color 0.2s ease;
+}
+
+.credit-panel .credit-link .credit-arrow
+{
+	display: inline-block;
+	width: 1ch;
+	opacity: 0.5;
+}
+
+.credit-panel .credit-link:hover
+{
+	color: rgba(255, 255, 255, 0.95);
+	background: transparent;
+}

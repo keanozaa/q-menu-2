@@ -5,7 +5,7 @@ var App = angular.module( 'MenuApp', [ 'ngRoute', 'ngLocalize' ] );
 
 App.config( function( $routeProvider, $compileProvider, $locationProvider, $controllerProvider )
 {
-	$routeProvider.when('/', { templateUrl: 'template/main.html' } );
+	$routeProvider.when('/', { templateUrl: 'template/radial.html' } );
 	$routeProvider.when('/addons/', { templateUrl: 'template/addon_list.html' } );
 	$routeProvider.when('/newgame/', { templateUrl: 'template/newgame.html' } );
 	$routeProvider.when('/servers/', { templateUrl: 'template/servers.html' } );

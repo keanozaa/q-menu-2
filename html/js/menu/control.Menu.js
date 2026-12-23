@@ -1,4 +1,32 @@
 
+const GIF_DIR = "gif/";
+
+const GIF_FILES = [
+    "0708c2137e21b55fc27070855df45714.gif",
+    "08cf4863cd27f36a349f9734e1e48b33.gif",
+    "183fb7dc262236a6d33603cf53b3759b.gif",
+    "1e4216028e428c3bcd8375d9852d054d.gif",
+    "3691f72bd4a1a9fe03021bc12842ea37.gif",
+    "36cc321443a1c5b2bd759668bda0cbdb.gif",
+    "56997251efc58907f256159b2d8c3ae3.gif",
+    "6207c8b0e5afff713d78e875828e6e26.gif",
+    "6603ef5317703a9e34b8fe9f35670add.gif",
+    "689c9c215cfc7492ed7c64e6ccc1256c.gif",
+    "6bbfa2a5f8505e4fdde32d513e109dbb.gif",
+    "79274c2f6f2e94bfc9ed494c94fd2d51.gif",
+    "7ae4bf7f5bb567a1d86b619319145cb2.gif",
+    "8c76b8f7bcadd7d5ab17dcf2a56f6f53.gif",
+    "a3caa7d9deda71ad41b992299592690b.gif",
+    "b87ffa2f315f05652ed8dc23ba39bac4.gif",
+    "ca9fe9e1c1aad2d7767cf7dfb9396540.gif",
+    "d196463938585dde9b86bffc6cf27ee5.gif",
+    "ebbab6efa9e653e5bc0ac897e90c914d.gif",
+    "f4f1fd9023f2842c08f455372a7ba05e.gif",
+    "f603637fbbe9d5679cae76c9e4bb5e9a.gif",
+    "fba4d7932438b880f2117af97c182fa9.gif",
+    "wave_purple.gif",
+];
+
 if (!IN_ENGINE)
 {
 	window.util = {
@@ -27,26 +55,22 @@ function MenuController( $scope, $rootScope )
 
 	$scope.ToggleGamemodes = function()
 	{
-		$( ".popup:not(.gamemode_list)" ).hide();
-		$( ".gamemode_list" ).toggle();
+		ToggleOnlyPopup( ".gamemode_list" );
 	}
 
 	$scope.ToggleLanguage = function()
 	{
-		$( ".popup:not(.language_list)" ).hide();
-		$( ".language_list" ).toggle();
+		ToggleOnlyPopup( ".language_list" );
 	}
 
 	$scope.ToggleGames = function()
 	{
-		$( ".popup:not(.games_list)" ).hide();
-		$( ".games_list" ).toggle();
+		ToggleOnlyPopup( ".games_list" );
 	}
 
 	$scope.TogglePopup = function( name )
 	{
-		$( ".popup:not("+name+")" ).hide();
-		$( name ).toggle();
+		ToggleOnlyPopup( name );
 	}
 
 	$scope.SelectGamemode = function( gm )
@@ -55,7 +79,7 @@ function MenuController( $scope, $rootScope )
 		$scope.GamemodeTitle = gm.title;
 		lua.Run( "RunConsoleCommand( \"gamemode\", %s )", gm.name );
 
-		$( ".gamemode_list" ).hide();
+		HidePopup( ".gamemode_list" );
 	}
 
 	$scope.SelectLanguage = function( lang )
@@ -63,7 +87,7 @@ function MenuController( $scope, $rootScope )
 		$rootScope.Language = lang;
 		lua.Run( "RunConsoleCommand( \"gmod_language\", %s )", lang );
 
-		$( ".language_list" ).hide();
+		HidePopup( ".language_list" );
 	}
 
 	$scope.MenuOption = function( btn, v )
@@ -192,6 +216,8 @@ function MenuController( $scope, $rootScope )
 
 function SetInGame( bInGame )
 {
+	if ( document.body.classList ) document.body.classList.toggle( "ingame", !!bInGame );
+
 	gScope.InGame = bInGame;
 	UpdateDigest( gScope, 50 );
 
@@ -360,85 +386,125 @@ function SetProblemCount( num, severity )
 //
 // Setup sounds..
 //
-$(document).on( "mouseenter", ".options a",			function() { lua.PlaySound( "garrysmod/ui_hover.wav" ); } );
-$(document).on( "click", ".options a",				function() { lua.PlaySound( "garrysmod/ui_click.wav" ); } );
-$(document).on( "mouseenter", ".noisy",				function() { lua.PlaySound( "garrysmod/ui_hover.wav" ); } );
-$(document).on( "click", ".noisy",					function() { lua.PlaySound( "garrysmod/ui_click.wav" ); } );
-$(document).on( "mouseenter", ".ui_sound_return",	function() { lua.PlaySound( "garrysmod/ui_hover.wav" ); } );
-$(document).on( "click", ".ui_sound_return",		function() { lua.PlaySound( "garrysmod/ui_return.wav" ); } );
+document.addEventListener( "mouseover", function( e )
+{
+	var el = e.target.closest && e.target.closest( ".options a, .noisy, .ui_sound_return" );
+	if ( el && !el.contains( e.relatedTarget ) ) lua.PlaySound( "garrysmod/ui_hover.wav" );
+} );
+document.addEventListener( "click", function( e )
+{
+	if ( e.target.closest && e.target.closest( ".options a, .noisy" ) ) lua.PlaySound( "garrysmod/ui_click.wav" );
+	else if ( e.target.closest && e.target.closest( ".ui_sound_return" ) ) lua.PlaySound( "garrysmod/ui_return.wav" );
+} );
 
-
-
-const gifList = [
-    "https://i.pinimg.com/originals/68/9c/9c/689c9c215cfc7492ed7c64e6ccc1256c.gif",
-    "https://i.pinimg.com/originals/36/cc/32/36cc321443a1c5b2bd759668bda0cbdb.gif",
-    "https://i.pinimg.com/originals/62/07/c8/6207c8b0e5afff713d78e875828e6e26.gif",
-    "https://i.pinimg.com/originals/8e/bf/ca/8ebfca2d1c99b8127921d4fc1f30e8ae.gif",
-
-    "https://i.pinimg.com/originals/d1/96/46/d196463938585dde9b86bffc6cf27ee5.gif",
-    "https://i.pinimg.com/originals/56/99/72/56997251efc58907f256159b2d8c3ae3.gif",
-    "https://i.pinimg.com/originals/36/91/f7/3691f72bd4a1a9fe03021bc12842ea37.gif",
-    "https://i.pinimg.com/originals/8c/76/b8/8c76b8f7bcadd7d5ab17dcf2a56f6f53.gif",
-
-    "https://i.pinimg.com/originals/42/6d/77/426d77da9c0c9cebc29e7ed35e4c585d.gif",
-    "https://i.pinimg.com/originals/c9/81/ce/c981cecb6aa58abdd1d819c7ef39b417.gif",
-
-    //"https://i.pinimg.com/originals/08/cf/48/08cf4863cd27f36a349f9734e1e48b33.gif",
-    "https://i.pinimg.com/originals/da/b6/3c/dab63cec43b22f79963db067bc9046f6.gif",
-    "https://i.pinimg.com/originals/7a/e4/bf/7ae4bf7f5bb567a1d86b619319145cb2.gif",
-
-
-
-    "https://i.pinimg.com/originals/a3/ca/a7/a3caa7d9deda71ad41b992299592690b.gif",
-    "https://i.pinimg.com/originals/9a/15/0f/9a150f4edf3aaa3b5ec417fc970c5372.gif",
-    //"https://i.pinimg.com/originals/85/d2/ab/85d2abbf0a3f7c82ab0de6e9ceec2c04.gif"
-];
-
-let currentGifIndex = 0;
-
-function initAnimatedBackground() {
-    let bg1 = document.getElementById("bg_layer_1");
-    let bg2 = document.getElementById("bg_layer_2");
-    let overlay = document.getElementById("bg_overlay");
-
-    if (!overlay) {
-        overlay = document.createElement("div");
-        overlay.id = "bg_overlay";
-        overlay.className = "bg-overlay";
-        document.body.prepend(overlay);
-    }
-
-    if (!bg1) {
-        bg1 = document.createElement("div");
-        bg1.id = "bg_layer_1";
-        bg1.className = "bg-slide";
-        document.body.prepend(bg1);
-    }
-
-    if (!bg2) {
-        bg2 = document.createElement("div");
-        bg2.id = "bg_layer_2";
-        bg2.className = "bg-slide";
-        document.body.prepend(bg2);
-    }
-
-    if (gifList.length === 0) return;
-
-    currentGifIndex = Math.floor(Math.random() * gifList.length);
-	bg1.style.backgroundImage = `url('${gifList[currentGifIndex]}')`;
-    bg1.style.opacity = "1";
-
-    setInterval(() => {
-        currentGifIndex = (currentGifIndex + 1) % gifList.length;
-        const nextGif = gifList[currentGifIndex];
-
-        const activeBg = bg1.style.opacity === "1" ? bg1 : bg2;
-        const hiddenBg = activeBg === bg1 ? bg2 : bg1;
-
-        hiddenBg.style.backgroundImage = `url('${nextGif}')`;
-        hiddenBg.style.opacity = "1";
-        activeBg.style.opacity = "0";
-    }, 15555);
+function HidePopup( sel )
+{
+	var els = document.querySelectorAll( sel );
+	for ( var i = 0; i < els.length; i++ ) els[i].style.display = "none";
 }
 
-window.addEventListener("DOMContentLoaded", initAnimatedBackground);
+function ToggleOnlyPopup( sel )
+{
+	var els = document.querySelectorAll( ".popup" );
+	for ( var i = 0; i < els.length; i++ )
+	{
+		var m = els[i].matches || els[i].webkitMatchesSelector;
+		if ( !m || !m.call( els[i], sel ) ) els[i].style.display = "none";
+	}
+	var target = document.querySelectorAll( sel );
+	for ( var i = 0; i < target.length; i++ )
+		target[i].style.display = ( target[i].style.display === "block" ) ? "none" : "block";
+}
+
+
+
+function initAnimatedBackground()
+{
+	var bg1 = document.getElementById( "bg_layer_1" );
+	var bg2 = document.getElementById( "bg_layer_2" );
+	var overlay = document.getElementById( "bg_overlay" );
+
+	if ( !overlay )
+	{
+		overlay = document.createElement( "div" );
+		overlay.id = "bg_overlay";
+		overlay.className = "bg-overlay";
+		document.body.prepend( overlay );
+	}
+
+	if ( !bg1 )
+	{
+		bg1 = document.createElement( "div" );
+		bg1.id = "bg_layer_1";
+		bg1.className = "bg-slide";
+		document.body.prepend( bg1 );
+	}
+
+	if ( !bg2 )
+	{
+		bg2 = document.createElement( "div" );
+		bg2.id = "bg_layer_2";
+		bg2.className = "bg-slide";
+		document.body.prepend( bg2 );
+	}
+
+	var gifList = [];
+	for ( var i = 0; i < GIF_FILES.length; i++ )
+	{
+		var name = String( GIF_FILES[i] ).replace( /^.*[\/\\]/, "" );
+		if ( !name ) continue;
+		if ( !/\.gif$/i.test( name ) ) name += ".gif";
+		gifList.push( GIF_DIR + name );
+	}
+
+	bg1.style.backgroundImage = "url('img/bg_dark.jpg')";
+	bg1.style.opacity = "1";
+
+	if ( gifList.length === 0 ) return;
+
+	var currentGifIndex = Math.floor( Math.random() * gifList.length );
+	var started = false;
+
+	function showCurrent()
+	{
+		var img = new Image();
+		img.onload = function ()
+		{
+			bg1.style.backgroundImage = "url('" + gifList[ currentGifIndex ] + "')";
+		};
+		img.src = gifList[ currentGifIndex ];
+	}
+
+	function cycleGif()
+	{
+		if ( document.hidden ) return;
+		currentGifIndex = ( currentGifIndex + 1 ) % gifList.length;
+
+		var activeBg = bg1.style.opacity === "1" ? bg1 : bg2;
+		var hiddenBg = activeBg === bg1 ? bg2 : bg1;
+
+		hiddenBg.style.backgroundImage = "url('" + gifList[ currentGifIndex ] + "')";
+		hiddenBg.style.opacity = "1";
+		activeBg.style.opacity = "0";
+
+		setTimeout( function ()
+		{
+			if ( activeBg.style.opacity === "0" ) activeBg.style.backgroundImage = "none";
+		}, 1300 );
+
+		var preload = new Image();
+		preload.src = gifList[ ( currentGifIndex + 1 ) % gifList.length ];
+	}
+
+	function startGifs()
+	{
+		if ( started ) return;
+		started = true;
+		showCurrent();
+		setInterval( cycleGif, 15555 );
+	}
+
+	setTimeout( startGifs, 300 );
+}
+
+window.addEventListener( "DOMContentLoaded", initAnimatedBackground );
