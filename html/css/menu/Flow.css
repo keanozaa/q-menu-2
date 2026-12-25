@@ -1,0 +1,2837 @@
+BODY,
+INPUT,
+TEXTAREA,
+SELECT,
+BUTTON
+{
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	text-transform: lowercase;
+}
+
+BODY
+{
+	letter-spacing: 0.3px;
+}
+
+body.tab-page .bg-overlay
+{
+	background: rgba(0, 0, 0, 0.68);
+}
+
+div.page:not(.radial-page)
+{
+	-webkit-animation: fx-page 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	animation: fx-page 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@-webkit-keyframes fx-page
+{
+	from { opacity: 0; -webkit-transform: translateY(8px); }
+	to { opacity: 1; -webkit-transform: translateY(0); }
+}
+
+@keyframes fx-page
+{
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@-webkit-keyframes fx-fade
+{
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@-webkit-keyframes fx-rise
+{
+	from { opacity: 0; -webkit-transform: translateY(10px); }
+	to { opacity: 1; -webkit-transform: translateY(0); }
+}
+
+@keyframes fx-rise
+{
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@-webkit-keyframes fx-sub
+{
+	from { opacity: 0; -webkit-transform: translateX(-6px); }
+	to { opacity: 1; -webkit-transform: translateX(0); }
+}
+
+@keyframes fx-sub
+{
+	from { opacity: 0; transform: translateX(-6px); }
+	to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fx-fade
+{
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@-webkit-keyframes fx-pop
+{
+	from { opacity: 0; -webkit-transform: translateY(10px) scale(0.97); }
+	to { opacity: 1; -webkit-transform: translateY(0) scale(1); }
+}
+
+@keyframes fx-pop
+{
+	from { opacity: 0; transform: translateY(10px) scale(0.97); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@-webkit-keyframes fx-slide-right
+{
+	from { opacity: 0; -webkit-transform: translateX(10px); }
+	to { opacity: 1; -webkit-transform: translateX(0); }
+}
+
+@keyframes fx-slide-right
+{
+	from { opacity: 0; transform: translateX(10px); }
+	to { opacity: 1; transform: translateX(0); }
+}
+
+@-webkit-keyframes fx-pulse
+{
+	0%, 100% { opacity: 0.45; }
+	50% { opacity: 0.85; }
+}
+
+@keyframes fx-pulse
+{
+	0%, 100% { opacity: 0.45; }
+	50% { opacity: 0.85; }
+}
+
+@-webkit-keyframes fx-ripple
+{
+	from { -webkit-transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+	to { -webkit-transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+@keyframes fx-ripple
+{
+	from { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+	to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+.fx-ripple
+{
+	position: absolute;
+	display: block;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.28);
+	pointer-events: none;
+	z-index: 50;
+	-webkit-transform: translate(-50%, -50%) scale(0);
+	transform: translate(-50%, -50%) scale(0);
+	-webkit-animation: fx-ripple 0.48s ease-out forwards;
+	animation: fx-ripple 0.48s ease-out forwards;
+}
+
+body.tab-page div.page .btn-primary .fx-ripple,
+div.page div.centermessage a.create .fx-ripple
+{
+	background: rgba(0, 0, 0, 0.22);
+}
+
+div.page div.options
+{
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 13px;
+	padding: 32px 12px 72px 30px;
+	overflow-y: auto;
+	overflow-x: hidden;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	color: rgba(255, 255, 255, 0.55);
+	text-shadow: 1px 1px 0 #000;
+}
+
+div.page div.options h2
+{
+	margin: 0 0 16px 0;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 12px;
+	font-weight: normal;
+	letter-spacing: 0.32em;
+	color: rgba(255, 255, 255, 0.38);
+	text-shadow: none;
+	text-transform: lowercase;
+}
+
+div.page div.options h2:after
+{
+	content: "";
+	display: block;
+	width: 22px;
+	height: 1px;
+	margin-top: 9px;
+	background: rgba(255, 255, 255, 0.28);
+}
+
+div.page div.options ul
+{
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	font-size: 13px;
+}
+
+div.page div.options > ul > li
+{
+	margin: 0 0 1px 0;
+	padding: 0;
+	line-height: 1.5;
+}
+
+div.page div.options a
+{
+	position: relative;
+	display: inline-block;
+	padding: 2px 0 2px 15px;
+	color: rgba(255, 255, 255, 0.48);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 13px;
+	font-weight: normal;
+	letter-spacing: 0.06em;
+	line-height: 1.4;
+	text-decoration: none;
+	text-shadow: 1px 1px 0 #000;
+	text-transform: lowercase;
+	overflow: hidden;
+	-webkit-transition: color 0.16s ease, -webkit-transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+	transition: color 0.16s ease, transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+	-webkit-animation: fx-sub 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	animation: fx-sub 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+div.page div.options > ul > li:nth-child(2) a { -webkit-animation-delay: 0.03s; animation-delay: 0.03s; }
+div.page div.options > ul > li:nth-child(3) a { -webkit-animation-delay: 0.06s; animation-delay: 0.06s; }
+div.page div.options > ul > li:nth-child(4) a { -webkit-animation-delay: 0.09s; animation-delay: 0.09s; }
+div.page div.options > ul > li:nth-child(5) a { -webkit-animation-delay: 0.12s; animation-delay: 0.12s; }
+div.page div.options > ul > li:nth-child(6) a { -webkit-animation-delay: 0.15s; animation-delay: 0.15s; }
+div.page div.options > ul > li:nth-child(7) a { -webkit-animation-delay: 0.18s; animation-delay: 0.18s; }
+
+div.page div.options a:before
+{
+	content: ">";
+	position: absolute;
+	left: 0;
+	top: 2px;
+	opacity: 0;
+	color: #fff;
+	-webkit-transform: translateX(-4px);
+	transform: translateX(-4px);
+	-webkit-transition: opacity 0.16s ease, -webkit-transform 0.18s ease;
+	transition: opacity 0.16s ease, transform 0.18s ease;
+}
+
+div.page div.options a:hover
+{
+	color: rgba(255, 255, 255, 0.95);
+	text-shadow: 0 0 10px rgba(255, 255, 255, 0.25), 1px 1px 0 #000;
+	-webkit-transform: translateX(3px);
+	transform: translateX(3px);
+}
+
+div.page div.options a:hover:before,
+div.page div.options a.active:before
+{
+	opacity: 1;
+	-webkit-transform: translateX(0);
+	transform: translateX(0);
+}
+
+div.page div.options a.active,
+div.page div.options li.active > a
+{
+	color: #fff;
+	text-shadow: 0 0 10px rgba(255, 255, 255, 0.3), 1px 1px 0 #000;
+}
+
+div.page div.options .submenu
+{
+	margin: 4px 0 10px 0 !important;
+	padding: 0 !important;
+	font-size: 12px;
+	-webkit-animation: fx-sub 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	animation: fx-sub 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+div.page div.options .submenu li
+{
+	padding: 0;
+	margin: 0;
+	margin-bottom: 0;
+}
+
+div.page div.options .submenu a
+{
+	padding-left: 13px;
+	font-size: 12px;
+	letter-spacing: 0.04em;
+	color: rgba(255, 255, 255, 0.36);
+	-webkit-animation: none;
+	animation: none;
+}
+
+div.page div.options .submenu a:hover
+{
+	color: rgba(255, 255, 255, 0.92);
+}
+
+div.page div.options .search_bar,
+div.page div.options .gm_search
+{
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 10px 0 6px 0;
+	padding: 5px 7px;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.05);
+	border: none;
+	border-radius: 0;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+	outline: none;
+	color: #fff;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	-webkit-transition: background-color 0.18s ease, box-shadow 0.18s ease;
+	transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+div.page div.options .search_bar:focus,
+div.page div.options .gm_search:focus
+{
+	background: rgba(255, 255, 255, 0.09);
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+div.page div.options .search_bar::-webkit-input-placeholder,
+div.page div.options .gm_search::-webkit-input-placeholder
+{
+	color: rgba(255, 255, 255, 0.3);
+}
+
+div.page div.options li.small
+{
+	padding: 0;
+	margin: 0 0 2px 0 !important;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 10px;
+	letter-spacing: 0.1em;
+	color: rgba(255, 255, 255, 0.32);
+	text-transform: lowercase;
+}
+
+div.page div.options ul li.sb_filters
+{
+	padding: 2px 0 4px 0;
+	margin-right: 24px;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	letter-spacing: 0.03em;
+	color: rgba(255, 255, 255, 0.42);
+	text-shadow: 1px 1px 0 #000;
+}
+
+div.page div.options ul li.sb_filters > span
+{
+	display: inline-block;
+	margin: 8px 0 4px 0;
+	font-size: 9px;
+	letter-spacing: 0.22em;
+	color: rgba(255, 255, 255, 0.3);
+	text-transform: lowercase;
+}
+
+div.page div.options ul li.sb_filters label
+{
+	color: rgba(255, 255, 255, 0.5);
+	cursor: pointer;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	-webkit-transition: color 0.15s ease;
+	transition: color 0.15s ease;
+}
+
+div.page div.options ul li.sb_filters label:hover
+{
+	color: #fff;
+}
+
+div.page div.options ul li.sb_filters input[type=checkbox],
+div.page div.options ul li.sb_filters input[type=radio],
+div.page div.options ul li.sb_filters .gmfilter_rev
+{
+	vertical-align: middle;
+	margin-right: 4px;
+	cursor: pointer;
+	accent-color: #e8e8e8;
+}
+
+div.page div.options ul li.sb_filters input[type=text],
+div.page div.options ul li.sb_filters input[type=number]
+{
+	background: rgba(255, 255, 255, 0.05);
+	border: none;
+	border-radius: 0;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+	outline: none;
+	color: #fff;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	-webkit-transition: background-color 0.18s ease, box-shadow 0.18s ease;
+	transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+div.page div.options ul li.sb_filters input[type=text]:focus,
+div.page div.options ul li.sb_filters input[type=number]:focus
+{
+	background: rgba(255, 255, 255, 0.09);
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+div.page div.options .smalltextbox
+{
+	width: 60px;
+	padding: 3px 6px;
+	text-align: center;
+	border-radius: 0;
+}
+
+div.page div.options ul li.sb_filter_sep
+{
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	box-shadow: none;
+	margin: 8px 24px 12px 0;
+	padding: 0;
+	list-style: none;
+}
+
+div.page div.options .flags_filter
+{
+	background: rgba(255, 255, 255, 0.04);
+	border: none;
+	border-radius: 2px;
+	padding: 5px 4px;
+}
+
+div.page div.options .flags_filter .flag
+{
+	border-radius: 1px;
+	-webkit-transition: -webkit-transform 0.15s ease, opacity 0.15s ease;
+	transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+div.page div.options .flags_filter .flag:hover
+{
+	-webkit-transform: scale(1.15);
+	transform: scale(1.15);
+}
+
+div.page div.options .gmfilter_rev
+{
+	opacity: 0.45;
+	-webkit-transition: opacity 0.15s ease, -webkit-transform 0.15s ease;
+	transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+div.page div.options .gmfilter_rev:hover
+{
+	opacity: 1;
+	-webkit-transform: scale(1.15);
+	transform: scale(1.15);
+}
+
+div.page div.ugc_content
+{
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	color: rgba(255, 255, 255, 0.7);
+}
+
+div.page h1.menuheader
+{
+	margin: 14px 0 0 0;
+	padding: 0;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 19px;
+	font-weight: normal;
+	letter-spacing: 0.2em;
+	line-height: 1.2;
+	color: rgba(255, 255, 255, 0.92);
+	text-shadow: 1px 1px 0 #000;
+	text-transform: lowercase;
+}
+
+div.page h1.menuheader > span
+{
+	display: inline-block;
+	-webkit-animation: fx-rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	animation: fx-rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+div.page h1.menuheader small
+{
+	display: block;
+	margin-top: 7px;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 10px;
+	font-weight: normal;
+	letter-spacing: 0.12em;
+	color: rgba(255, 255, 255, 0.34);
+	text-shadow: 1px 1px 0 #000;
+	text-transform: lowercase;
+}
+
+div.page workshopcontainer
+{
+	position: absolute;
+	left: 0;
+	top: 68px;
+	right: 0;
+	bottom: 0;
+	padding: 4px 6px 64px 0;
+	background-color: transparent;
+	border-radius: 0;
+	text-align: left;
+}
+
+div.page workshopicon
+{
+	position: relative;
+	display: inline-block;
+	margin: 0 14px 16px 0;
+	vertical-align: top;
+	background-color: rgba(8, 8, 12, 0.55);
+	border: none;
+	border-radius: 2px;
+	overflow: hidden;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+	-webkit-transition: -webkit-transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, background-color 0.22s ease;
+	transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, background-color 0.22s ease;
+	-webkit-animation: fx-rise 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	animation: fx-rise 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+div.page workshopicon:nth-of-type(2) { -webkit-animation-delay: 0.045s; animation-delay: 0.045s; }
+div.page workshopicon:nth-of-type(3) { -webkit-animation-delay: 0.09s; animation-delay: 0.09s; }
+div.page workshopicon:nth-of-type(4) { -webkit-animation-delay: 0.135s; animation-delay: 0.135s; }
+div.page workshopicon:nth-of-type(5) { -webkit-animation-delay: 0.18s; animation-delay: 0.18s; }
+
+div.page workshopicon:hover
+{
+	background-color: rgba(12, 12, 18, 0.7);
+	-webkit-transform: translateY(-5px);
+	transform: translateY(-5px);
+	box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+}
+
+div.page workshopicon:active
+{
+	-webkit-transform: translateY(-2px) scale(0.985);
+	transform: translateY(-2px) scale(0.985);
+	-webkit-transition-duration: 0.08s;
+	transition-duration: 0.08s;
+}
+
+div.page workshopicon preview
+{
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	z-index: 1;
+	display: block;
+}
+
+div.page workshopicon preview img
+{
+	display: block;
+	max-width: 100%;
+	-webkit-transition: -webkit-transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+	transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+div.page workshopicon:hover preview img
+{
+	-webkit-transform: scale(1.05);
+	transform: scale(1.05);
+}
+
+div.page workshopicon name
+{
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: auto;
+	bottom: 17px;
+	height: auto;
+	padding: 18px 8px 2px 8px;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0) 100%);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	font-weight: normal;
+	letter-spacing: 0.02em;
+	color: rgba(255, 255, 255, 0.95);
+	text-align: left;
+	text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9);
+	z-index: 10;
+	-webkit-transition: bottom 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+	transition: bottom 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+div.page workshopicon:hover name
+{
+	bottom: 38px;
+}
+
+div.page workshopicon name label
+{
+	position: static;
+	display: block;
+	padding: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	cursor: pointer;
+	color: rgba(255, 255, 255, 0.95);
+	-webkit-transition: color 0.18s ease;
+	transition: color 0.18s ease;
+}
+
+div.page workshopicon name.subscription label
+{
+	right: auto;
+	padding-right: 12px;
+}
+
+div.page workshopicon:hover name label
+{
+	color: #fff;
+}
+
+div.page workshopicon.installed name label
+{
+	color: #b8f0be;
+}
+
+div.page workshopicon.invalid name label
+{
+	color: #ff9b9b;
+}
+
+div.page workshopicon.disabled
+{
+	opacity: 0.85;
+}
+
+div.page workshopicon.disabled:hover
+{
+	opacity: 1;
+}
+
+div.page workshopicon disabled
+{
+	opacity: 0;
+}
+
+div.page workshopicon.disabled disabled
+{
+	opacity: 0.25;
+}
+
+div.page workshopicon author
+{
+	position: absolute;
+	left: 8px;
+	right: auto;
+	top: auto;
+	bottom: 4px;
+	max-width: 100%;
+	padding: 0;
+	background: transparent;
+	border-radius: 0;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 9px;
+	font-weight: normal;
+	letter-spacing: 0.06em;
+	color: rgba(255, 255, 255, 0.42);
+	text-align: left;
+	text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	z-index: 10;
+	-webkit-transition: color 0.2s ease;
+	transition: color 0.2s ease;
+}
+
+div.page workshopicon:hover author
+{
+	right: auto;
+	color: rgba(255, 255, 255, 0.55);
+	opacity: 0;
+}
+
+div.page workshopicon votes
+{
+	position: absolute;
+	left: 6px;
+	right: auto;
+	top: 6px;
+	bottom: auto;
+	padding: 2px 5px;
+	background: rgba(0, 0, 0, 0.55);
+	border-radius: 2px;
+	color: #a8e6b0;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 9px;
+	font-weight: normal;
+	letter-spacing: 0.04em;
+	z-index: 10;
+	-webkit-transition: left 0.2s ease, opacity 0.2s ease;
+	transition: left 0.2s ease, opacity 0.2s ease;
+}
+
+div.page workshopicon votes.negative
+{
+	color: #f0a0a0;
+}
+
+div.page workshopicon.installed votes
+{
+	background: rgba(0, 0, 0, 0.55);
+	color: #a8e6b0;
+}
+
+div.page workshopicon:hover votes
+{
+	left: 6px;
+}
+
+div.page workshopicon size
+{
+	position: absolute;
+	top: 6px;
+	right: 30px;
+	bottom: auto;
+	left: auto;
+	padding: 2px 5px;
+	background: rgba(0, 0, 0, 0.55);
+	border-radius: 2px;
+	color: rgba(255, 255, 255, 0.65);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 9px;
+	font-weight: normal;
+	letter-spacing: 0.04em;
+	z-index: 10;
+	-webkit-transition: right 0.2s ease, opacity 0.2s ease;
+	transition: right 0.2s ease, opacity 0.2s ease;
+}
+
+div.page workshopicon:hover size
+{
+	right: 30px;
+}
+
+div.page workshopicon.floating size,
+div.page workshopicon.floating:hover size
+{
+	right: 6px;
+}
+
+div.page workshopicon.installed size
+{
+	background: rgba(0, 0, 0, 0.55);
+	color: rgba(255, 255, 255, 0.65);
+}
+
+div.page workshopicon .checkbox
+{
+	top: 7px;
+	right: 7px;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	cursor: pointer;
+	accent-color: #ffffff;
+}
+
+div.page workshopicon description
+{
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	padding: 30px 9px 78px 9px;
+	background: rgba(6, 6, 9, 0.92);
+	color: rgba(255, 255, 255, 0.78);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 10px;
+	line-height: 1.45;
+	letter-spacing: 0.01em;
+	text-align: left;
+	word-break: break-word;
+	overflow: hidden;
+	z-index: 5;
+	opacity: 0;
+	visibility: hidden;
+	-webkit-transform: translateY(6px);
+	transform: translateY(6px);
+	pointer-events: none;
+	-webkit-transition: opacity 0.2s ease, visibility 0.2s, -webkit-transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+	transition: opacity 0.2s ease, visibility 0.2s, transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+div.page workshopicon:hover description
+{
+	display: block;
+	opacity: 1;
+	visibility: visible;
+	-webkit-transform: translateY(0);
+	transform: translateY(0);
+}
+
+div.page workshopicon controls
+{
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 12;
+	margin: 0;
+	padding: 5px 6px;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0) 100%);
+	overflow: hidden;
+	opacity: 0;
+	-webkit-transform: translateY(105%);
+	transform: translateY(105%);
+	-webkit-transition: -webkit-transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease;
+	transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease;
+}
+
+div.page workshopicon:hover controls
+{
+	bottom: 0;
+	opacity: 1;
+	-webkit-transform: translateY(0);
+	transform: translateY(0);
+}
+
+div.page workshopicon controls left
+{
+	display: inline-block;
+	float: left;
+}
+
+div.page workshopicon controls right
+{
+	display: inline-block;
+	float: right;
+}
+
+div.page workshopicon controls control
+{
+	position: relative;
+	display: inline-block;
+	height: auto;
+	min-height: 0;
+	margin: 0 4px 0 0;
+	padding: 3px 7px;
+	overflow: hidden;
+	background-color: rgba(255, 255, 255, 0.14);
+	border: none;
+	border-radius: 2px;
+	box-shadow: none;
+	color: rgba(255, 255, 255, 0.9);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 9px;
+	line-height: 1.3;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+	max-width: 96px;
+	text-overflow: ellipsis;
+	cursor: pointer;
+	vertical-align: middle;
+	-webkit-transition: background-color 0.15s ease, color 0.15s ease, -webkit-transform 0.12s ease;
+	transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+div.page workshopicon controls control:hover
+{
+	background-color: rgba(255, 255, 255, 0.26);
+	color: #fff;
+	-webkit-transform: translateY(-1px);
+	transform: translateY(-1px);
+}
+
+div.page workshopicon controls control:active
+{
+	-webkit-transform: translateY(0) scale(0.95);
+	transform: translateY(0) scale(0.95);
+}
+
+div.page workshopicon controls control img
+{
+	display: inline-block;
+	padding-top: 0;
+	vertical-align: middle;
+}
+
+div.page workshopicon controls control.disabled
+{
+	background-color: rgba(255, 255, 255, 0.05);
+	color: rgba(255, 255, 255, 0.28);
+	cursor: default;
+}
+
+div.page workshopicon controls control.disabled:hover
+{
+	background-color: rgba(255, 255, 255, 0.05);
+	color: rgba(255, 255, 255, 0.28);
+	-webkit-transform: none;
+	transform: none;
+}
+
+div.page workshopmessage
+{
+	margin: 28px 0;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 12px;
+	font-weight: normal;
+	letter-spacing: 0.12em;
+	color: rgba(255, 255, 255, 0.42);
+	text-align: left;
+	text-transform: lowercase;
+	text-shadow: 1px 1px 0 #000;
+	-webkit-animation: fx-pulse 1.6s ease-in-out infinite;
+	animation: fx-pulse 1.6s ease-in-out infinite;
+}
+
+div.page pagination
+{
+	position: absolute;
+	bottom: 10px;
+	left: 0;
+	right: 0;
+	max-width: 420px;
+	margin: 0 auto;
+	padding: 0;
+	background-color: transparent;
+	border-radius: 0;
+	text-align: center;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	font-weight: normal;
+	color: rgba(255, 255, 255, 0.4);
+	z-index: 64;
+}
+
+div.page pagination .back,
+div.page pagination .next
+{
+	position: relative;
+	width: 30px;
+	height: 28px;
+	overflow: hidden;
+	background: transparent !important;
+	border-radius: 2px;
+	opacity: 0.5;
+	-webkit-transition: opacity 0.18s ease, background-color 0.18s ease, -webkit-transform 0.16s ease;
+	transition: opacity 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+}
+
+div.page pagination .back:before,
+div.page pagination .next:before
+{
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 7px;
+	height: 7px;
+	border-left: 1px solid #fff;
+	border-top: 1px solid #fff;
+	-webkit-transform: translate(-30%, -50%) rotate(-45deg);
+	transform: translate(-30%, -50%) rotate(-45deg);
+	-webkit-transition: -webkit-transform 0.18s ease;
+	transition: transform 0.18s ease;
+}
+
+div.page pagination .next:before
+{
+	-webkit-transform: translate(-70%, -50%) rotate(135deg);
+	transform: translate(-70%, -50%) rotate(135deg);
+}
+
+div.page pagination .back:hover,
+div.page pagination .next:hover
+{
+	opacity: 1;
+	background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+div.page pagination .back:hover:before
+{
+	-webkit-transform: translate(-55%, -50%) rotate(-45deg);
+	transform: translate(-55%, -50%) rotate(-45deg);
+}
+
+div.page pagination .next:hover:before
+{
+	-webkit-transform: translate(-45%, -50%) rotate(135deg);
+	transform: translate(-45%, -50%) rotate(135deg);
+}
+
+div.page pagination .back:active,
+div.page pagination .next:active
+{
+	-webkit-transform: scale(0.92);
+	transform: scale(0.92);
+}
+
+div.page pagination .pages
+{
+	margin-top: 8px;
+}
+
+div.page pagination .pages span
+{
+	display: inline-block;
+	margin: 0 3px;
+	vertical-align: middle;
+}
+
+div.page pagination a.page
+{
+	position: relative;
+	display: inline-block;
+	padding: 4px;
+	opacity: 0.4;
+	overflow: hidden;
+	-webkit-transition: opacity 0.16s ease, -webkit-transform 0.16s ease;
+	transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+div.page pagination a.page img
+{
+	display: none;
+}
+
+div.page pagination a.page:before
+{
+	content: "";
+	display: block;
+	width: 5px;
+	height: 5px;
+	background: #fff;
+	border-radius: 50%;
+}
+
+div.page pagination a.page:hover
+{
+	opacity: 0.85;
+	-webkit-transform: scale(1.25);
+	transform: scale(1.25);
+}
+
+div.page pagination a.page.active
+{
+	opacity: 1;
+	-webkit-transform: scale(1.35);
+	transform: scale(1.35);
+}
+
+div.page pagination span.pagenum
+{
+	font-size: 10px;
+	letter-spacing: 0.1em;
+	color: rgba(255, 255, 255, 0.35);
+}
+
+div.page .ugc_settings_button
+{
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	width: 34px;
+	height: 34px;
+	padding: 7px;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	overflow: hidden;
+	background: rgba(255, 255, 255, 0.06);
+	border-radius: 2px;
+	opacity: 0.55;
+	cursor: pointer;
+	z-index: 70;
+	-webkit-transition: background-color 0.18s ease, opacity 0.18s ease, -webkit-transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+	transition: background-color 0.18s ease, opacity 0.18s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+div.page .ugc_settings_button img
+{
+	display: block;
+	width: 20px;
+	height: 20px;
+	opacity: 0.9;
+}
+
+div.page .ugc_settings_button:hover
+{
+	opacity: 1;
+	background: rgba(255, 255, 255, 0.16);
+	-webkit-transform: rotate(60deg);
+	transform: rotate(60deg);
+}
+
+div.page .ugc_settings
+{
+	position: absolute;
+	left: auto;
+	right: 8px;
+	bottom: 50px;
+	width: auto;
+	max-width: 720px;
+	padding: 14px 16px;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	background: rgba(8, 8, 12, 0.92);
+	border: none;
+	border-radius: 3px;
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+	color: rgba(255, 255, 255, 0.75);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	z-index: 128;
+	overflow: visible;
+	visibility: hidden;
+	opacity: 0;
+	-webkit-transform: translateY(8px);
+	transform: translateY(8px);
+	-webkit-transition: opacity 0.2s ease, -webkit-transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.2s;
+	transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.2s;
+}
+
+div.page .ugc_settings.active
+{
+	visibility: visible;
+	opacity: 1;
+	-webkit-transform: translateY(0);
+	transform: translateY(0);
+}
+
+div.page .ugc_settings_cat
+{
+	display: inline-block;
+	vertical-align: top;
+	padding: 0 14px;
+	margin: 0 0 8px 0;
+	min-width: 130px;
+}
+
+div.page .ugc_settings span
+{
+	display: block;
+	margin-bottom: 5px;
+	font-weight: normal;
+	font-size: 9px;
+	letter-spacing: 0.2em;
+	color: rgba(255, 255, 255, 0.34);
+	text-transform: lowercase;
+}
+
+div.page .ugc_settings_cat > span
+{
+	font-size: 10px;
+	letter-spacing: 0.08em;
+	color: rgba(255, 255, 255, 0.45);
+	text-transform: none;
+}
+
+div.page .ugc_settings_cat > span font
+{
+	color: rgba(255, 255, 255, 0.32);
+	font-weight: normal;
+}
+
+div.page .ugc_settings label
+{
+	position: static;
+	top: 0;
+	margin-right: 10px;
+	color: rgba(255, 255, 255, 0.62);
+	cursor: pointer;
+	-webkit-transition: color 0.15s ease;
+	transition: color 0.15s ease;
+}
+
+div.page .ugc_settings label:hover
+{
+	color: #fff;
+}
+
+div.page .ugc_settings input[type=checkbox],
+div.page .ugc_settings input[type=radio]
+{
+	vertical-align: middle;
+	margin-right: 3px;
+	cursor: pointer;
+	accent-color: #e8e8e8;
+}
+
+div.page .ugc_settings a
+{
+	position: relative;
+	display: block;
+	min-width: 0;
+	margin: 3px 0 0 0;
+	padding: 5px 9px;
+	overflow: hidden;
+	background: rgba(255, 255, 255, 0.06);
+	border-radius: 2px;
+	color: rgba(255, 255, 255, 0.72);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	font-weight: normal;
+	letter-spacing: 0.03em;
+	text-align: left;
+	cursor: pointer;
+	-webkit-transition: background-color 0.15s ease, color 0.15s ease, -webkit-transform 0.15s ease;
+	transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+div.page .ugc_settings a:hover
+{
+	background: rgba(255, 255, 255, 0.14);
+	color: #fff;
+	-webkit-transform: translateX(2px);
+	transform: translateX(2px);
+}
+
+div.page .ugc_settings a:active
+{
+	-webkit-transform: translateX(2px) scale(0.985);
+	transform: translateX(2px) scale(0.985);
+}
+
+div.page div.modaldialog
+{
+	background: rgba(3, 3, 5, 0.82) !important;
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	-webkit-animation: fx-fade 0.2s ease backwards;
+	animation: fx-fade 0.2s ease backwards;
+}
+
+div.page div.centermessage
+{
+	padding: 24px;
+	background: rgba(10, 10, 14, 0.98);
+	border: none;
+	border-radius: 4px;
+	box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+	color: rgba(255, 255, 255, 0.78);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 12px;
+	-webkit-animation: fx-pop 0.24s cubic-bezier(0.2, 0.9, 0.25, 1.1) backwards;
+	animation: fx-pop 0.24s cubic-bezier(0.2, 0.9, 0.25, 1.1) backwards;
+}
+
+div.page div.centermessage b,
+div.page div.centermessage h1
+{
+	font-weight: normal;
+	letter-spacing: 0.14em;
+	color: rgba(255, 255, 255, 0.9);
+	text-transform: lowercase;
+}
+
+div.page div.centermessage h1
+{
+	font-size: 16px;
+}
+
+div.page div.centermessage span
+{
+	margin-bottom: 16px;
+	font-size: 13px;
+	letter-spacing: 0.06em;
+	color: rgba(255, 255, 255, 0.7);
+	cursor: default;
+}
+
+div.page div.centermessage hr
+{
+	border: none;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	margin: 10px 0;
+}
+
+div.page div.centermessage a,
+div.page div.centermessage .button
+{
+	position: relative;
+	display: block;
+	margin-top: 8px;
+	padding: 8px 12px;
+	overflow: hidden;
+	background: rgba(255, 255, 255, 0.07);
+	border: none;
+	border-radius: 2px;
+	color: rgba(255, 255, 255, 0.82);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 12px;
+	font-weight: normal;
+	letter-spacing: 0.08em;
+	text-align: center;
+	cursor: pointer;
+	-webkit-transition: background-color 0.16s ease, color 0.16s ease, -webkit-transform 0.12s ease;
+	transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+div.page div.centermessage a:hover,
+div.page div.centermessage .button:hover
+{
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
+	-webkit-transform: translateY(-1px);
+	transform: translateY(-1px);
+}
+
+div.page div.centermessage a:active,
+div.page div.centermessage .button:active
+{
+	-webkit-transform: scale(0.985);
+	transform: scale(0.985);
+}
+
+div.page div.centermessage a.create
+{
+	background: rgba(255, 255, 255, 0.9);
+	color: #000;
+}
+
+div.page div.centermessage a.create:hover
+{
+	background: #fff;
+	color: #000;
+}
+
+div.page div.centermessage a.warning
+{
+	background: rgba(190, 58, 58, 0.85);
+	color: #fff;
+}
+
+div.page div.centermessage a.warning:hover
+{
+	background: rgba(220, 72, 72, 0.95);
+}
+
+div.page div.centermessage a.disabled
+{
+	opacity: 0.3;
+	pointer-events: none;
+}
+
+div.page input.preset_name
+{
+	padding: 7px 9px;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.05);
+	border: none;
+	border-radius: 2px;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+	outline: none;
+	color: #fff;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 12px;
+	-webkit-transition: background-color 0.18s ease, box-shadow 0.18s ease;
+	transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+div.page input.preset_name:focus
+{
+	background: rgba(255, 255, 255, 0.09);
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+div.page .preset_list
+{
+	background: rgba(255, 255, 255, 0.04);
+}
+
+div.page .preset_list font
+{
+	color: rgba(255, 255, 255, 0.6);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	cursor: pointer;
+	border-radius: 2px;
+	-webkit-transition: background-color 0.14s ease, color 0.14s ease;
+	transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+div.page .preset_list font:hover
+{
+	background: rgba(255, 255, 255, 0.09);
+	color: #fff;
+}
+
+div.page .preset_list font.active
+{
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
+}
+
+div.page .preset_side input[type=text]
+{
+	padding: 5px 7px;
+	background: rgba(255, 255, 255, 0.05);
+	border: none;
+	border-radius: 2px;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+	outline: none;
+	color: #fff;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+}
+
+div.page div.centermessage input[type=checkbox],
+div.page div.centermessage input[type=radio]
+{
+	vertical-align: middle;
+	margin-right: 3px;
+	cursor: pointer;
+	accent-color: #e8e8e8;
+}
+
+div.page div.centermessage label
+{
+	color: rgba(255, 255, 255, 0.62);
+	cursor: pointer;
+	-webkit-transition: color 0.15s ease;
+	transition: color 0.15s ease;
+}
+
+div.page div.centermessage label:hover
+{
+	color: #fff;
+}
+
+div.page div.centermessage .button wstitle
+{
+	cursor: pointer;
+	color: rgba(255, 255, 255, 0.85);
+}
+
+div.page.server_browser div.innerpage
+{
+	top: 0;
+	bottom: 0;
+	padding: 16px;
+	padding-top: 0;
+}
+
+div.page .server_gamemodes
+{
+	top: 64px;
+	background: rgba(8, 8, 12, 0.42) !important;
+	border: none;
+	border-radius: 3px;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+div.page .server_gamemodes_inner
+{
+	padding: 6px;
+}
+
+div.page .server_gamemodes .gamemode
+{
+	position: relative;
+	height: 34px;
+	margin: 0 0 2px 0;
+	padding: 6px 44px 6px 40px;
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	border-radius: 2px;
+	box-shadow: none;
+	color: rgba(255, 255, 255, 0.72);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	overflow: hidden;
+	-webkit-transition: background-color 0.16s ease, color 0.16s ease;
+	transition: background-color 0.16s ease, color 0.16s ease;
+	-webkit-animation: fx-rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	animation: fx-rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+div.page .server_gamemodes .gamemode:nth-child(2) { -webkit-animation-delay: 0.025s; animation-delay: 0.025s; }
+div.page .server_gamemodes .gamemode:nth-child(3) { -webkit-animation-delay: 0.05s; animation-delay: 0.05s; }
+div.page .server_gamemodes .gamemode:nth-child(4) { -webkit-animation-delay: 0.075s; animation-delay: 0.075s; }
+div.page .server_gamemodes .gamemode:nth-child(5) { -webkit-animation-delay: 0.1s; animation-delay: 0.1s; }
+div.page .server_gamemodes .gamemode:nth-child(6) { -webkit-animation-delay: 0.125s; animation-delay: 0.125s; }
+
+div.page .server_gamemodes .gamemode:before
+{
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 6px;
+	bottom: 6px;
+	width: 2px;
+	background: #fff;
+	opacity: 0.85;
+	-webkit-transform: scaleY(0);
+	transform: scaleY(0);
+	-webkit-transition: -webkit-transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+	transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+div.page .server_gamemodes .gamemode:hover
+{
+	background-color: rgba(255, 255, 255, 0.07);
+	background-image: none;
+	border-color: transparent;
+	box-shadow: none;
+	color: #fff;
+}
+
+div.page .server_gamemodes .gamemode:hover:before
+{
+	-webkit-transform: scaleY(1);
+	transform: scaleY(1);
+}
+
+div.page .server_gamemodes .gamemode:active
+{
+	background-color: rgba(255, 255, 255, 0.12);
+}
+
+div.page .server_gamemodes .gamemode.noplayers
+{
+	opacity: 0.5;
+}
+
+div.page .server_gamemodes .gamemode.noplayers:hover
+{
+	opacity: 1;
+}
+
+div.page .server_gamemodes .gamemode IMG
+{
+	left: 8px;
+	top: 9px;
+	opacity: 0.75;
+	-webkit-transition: opacity 0.18s ease, -webkit-transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+	transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+div.page .server_gamemodes .gamemode:hover IMG
+{
+	opacity: 1;
+	-webkit-transform: scale(1.12);
+	transform: scale(1.12);
+}
+
+div.page .server_gamemodes .gamemode .name
+{
+	left: 40px;
+	top: 5px;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 14px;
+	font-weight: normal;
+	letter-spacing: 0.05em;
+	color: inherit;
+	-webkit-transition: -webkit-transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+	transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+div.page .server_gamemodes .gamemode:hover .name
+{
+	-webkit-transform: translateX(4px);
+	transform: translateX(4px);
+}
+
+div.page .server_gamemodes .gamemode .name tag
+{
+	top: -2px;
+	padding: 1px 6px;
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 2px;
+	color: rgba(255, 255, 255, 0.55);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 8px;
+	font-weight: normal;
+	letter-spacing: 0.08em;
+	text-transform: lowercase;
+}
+
+div.page .server_gamemodes .gamemode .stats
+{
+	left: 40px;
+	bottom: 5px;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 9px;
+	letter-spacing: 0.05em;
+	color: rgba(255, 255, 255, 0.33);
+}
+
+div.page span.installgamemode
+{
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: 42px;
+	border-radius: 0 2px 2px 0;
+	background: rgba(255, 255, 255, 0.07) url('../../img/gm_install16.png') no-repeat center;
+	-webkit-transition: background-color 0.16s ease;
+	transition: background-color 0.16s ease;
+}
+
+div.page span.installgamemode:hover
+{
+	background-color: rgba(255, 255, 255, 0.2);
+}
+
+div.page DIV.installgamemode
+{
+	top: 14px;
+	right: 0;
+	height: auto;
+	line-height: 1.4;
+	padding: 8px 14px 8px 34px;
+	background: rgba(255, 255, 255, 0.1) url('../../img/gm_install32.png') no-repeat 10px center;
+	border: none;
+	border-radius: 2px;
+	color: #fff;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	font-weight: normal;
+	letter-spacing: 0.08em;
+	text-transform: lowercase;
+	-webkit-transition: background-color 0.16s ease, -webkit-transform 0.16s ease;
+	transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+div.page DIV.installgamemode:hover
+{
+	background-color: rgba(255, 255, 255, 0.2);
+	-webkit-transform: translateY(-1px);
+	transform: translateY(-1px);
+}
+
+div.page .add_fav_server
+{
+	padding: 10px 12px;
+	background: rgba(8, 8, 12, 0.85);
+	border-top: none;
+	border-radius: 3px;
+	color: rgba(255, 255, 255, 0.75);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+}
+
+div.page .add_fav_server div.header span
+{
+	font-size: 11px;
+	letter-spacing: 0.1em;
+	color: rgba(255, 255, 255, 0.45);
+}
+
+div.page .add_fav_server input
+{
+	height: 26px;
+	padding: 4px 8px;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.05);
+	border: none;
+	border-radius: 2px;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+	outline: none;
+	color: #fff;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	-webkit-transition: background-color 0.18s ease, box-shadow 0.18s ease;
+	transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+div.page .add_fav_server input:focus
+{
+	background: rgba(255, 255, 255, 0.09);
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+div.page .add_fav_server button
+{
+	position: relative;
+	height: 26px;
+	margin-left: 6px;
+	padding: 4px 12px;
+	overflow: hidden;
+	background: rgba(255, 255, 255, 0.9);
+	border: none;
+	border-radius: 2px;
+	color: #000;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 10px;
+	letter-spacing: 0.08em;
+	text-transform: lowercase;
+	cursor: pointer;
+	-webkit-transition: background-color 0.16s ease, -webkit-transform 0.12s ease;
+	transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+div.page .add_fav_server button:hover
+{
+	background: #fff;
+	-webkit-transform: translateY(-1px);
+	transform: translateY(-1px);
+}
+
+div.page .add_fav_server button:active
+{
+	-webkit-transform: scale(0.97);
+	transform: scale(0.97);
+}
+
+div.page.server_browser .controls .searchbox
+{
+	position: relative;
+	display: block;
+	float: right;
+	width: 210px;
+	height: 30px;
+	margin: 8px 0 0 0;
+	padding: 6px 10px;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	background-color: rgba(255, 255, 255, 0.05);
+	border: none;
+	border-radius: 2px;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+	outline: none;
+	color: #fff;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	-webkit-transition: background-color 0.18s ease, box-shadow 0.18s ease, width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+	transition: background-color 0.18s ease, box-shadow 0.18s ease, width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+div.page.server_browser .controls .searchbox:focus
+{
+	width: 240px;
+	background-color: rgba(255, 255, 255, 0.09);
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+div.page a.bglink
+{
+	position: relative;
+	display: inline-block;
+	margin: 8px 0 0 0;
+	padding: 6px 8px 6px 0;
+	overflow: hidden;
+	background: transparent;
+	border-radius: 0;
+	color: rgba(255, 255, 255, 0.55);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 10px;
+	font-weight: normal;
+	letter-spacing: 0.1em;
+	text-transform: lowercase;
+	-webkit-transition: color 0.16s ease;
+	transition: color 0.16s ease;
+}
+
+div.page a.bglink:hover
+{
+	background: transparent;
+	color: #fff;
+}
+
+div.page a.bglink img
+{
+	vertical-align: middle;
+	opacity: 0.6;
+	-webkit-transition: -webkit-transform 0.18s ease, opacity 0.18s ease;
+	transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+div.page a.bglink:hover img
+{
+	opacity: 1;
+	-webkit-transform: translateX(-3px);
+	transform: translateX(-3px);
+}
+
+div.page .serverlist
+{
+	padding: 8px;
+	background: rgba(8, 8, 12, 0.45);
+	border: none;
+	border-radius: 3px;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+div.page .serverlist.found_servers
+{
+	margin-top: 8px;
+	padding: 4px;
+	background: rgba(8, 8, 12, 0.6);
+}
+
+div.page .serverlist .header
+{
+	top: 8px;
+	left: 8px;
+	right: 8px;
+	padding: 6px;
+	background: transparent;
+	border: none;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 0;
+	box-shadow: none;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 9px;
+	letter-spacing: 0.14em;
+	line-height: 16px;
+	text-transform: lowercase;
+}
+
+div.page .serverlist .header ping,
+div.page .serverlist .header maxplayers,
+div.page .serverlist .header players,
+div.page .serverlist .header map,
+div.page .serverlist .header name,
+div.page .serverlist .header rank
+{
+	color: rgba(255, 255, 255, 0.34);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 9px;
+	font-weight: normal;
+	letter-spacing: 0.12em;
+	text-transform: lowercase;
+	-webkit-transition: color 0.15s ease;
+	transition: color 0.15s ease;
+}
+
+div.page .serverlist .header ping:hover,
+div.page .serverlist .header maxplayers:hover,
+div.page .serverlist .header players:hover,
+div.page .serverlist .header map:hover,
+div.page .serverlist .header name:hover,
+div.page .serverlist .header rank:hover
+{
+	color: #fff;
+}
+
+div.page .serverlist .body
+{
+	top: 32px;
+	left: 6px;
+	right: 6px;
+	bottom: 6px;
+}
+
+div.page .serverlist .server
+{
+	position: relative;
+	height: 18px;
+	padding: 4px 8px;
+	line-height: 18px;
+	background-color: transparent;
+	border-bottom: none;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.035);
+	color: rgba(255, 255, 255, 0.6);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	overflow: hidden;
+	-webkit-transition: background-color 0.12s ease, color 0.12s ease;
+	transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+div.page .serverlist .body > .server:nth-child(-n+13)
+{
+	-webkit-animation: fx-rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	animation: fx-rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+div.page .serverlist .server:nth-child(odd)
+{
+	background-color: transparent;
+}
+
+div.page .serverlist .server:before
+{
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	background: #fff;
+	opacity: 0.85;
+	-webkit-transform: scaleY(0);
+	transform: scaleY(0);
+	-webkit-transition: -webkit-transform 0.15s ease;
+	transition: transform 0.15s ease;
+}
+
+div.page .serverlist .server:hover
+{
+	background-color: rgba(255, 255, 255, 0.07);
+	color: #fff;
+}
+
+div.page .serverlist .server:hover:before
+{
+	-webkit-transform: scaleY(1);
+	transform: scaleY(1);
+}
+
+div.page .serverlist .server.activeserver
+{
+	background-color: rgba(255, 255, 255, 0.14) !important;
+	color: #fff;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), inset 2px 0 0 #fff;
+}
+
+div.page .serverlist .server name
+{
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	font-weight: normal;
+	line-height: 18px;
+	color: inherit;
+}
+
+div.page .serverlist .server lastvisited,
+div.page .serverlist .server map,
+div.page .serverlist .server players,
+div.page .serverlist .server ping
+{
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 10px;
+	color: rgba(255, 255, 255, 0.4);
+	-webkit-transition: color 0.12s ease;
+	transition: color 0.12s ease;
+}
+
+div.page .serverlist .server:hover lastvisited,
+div.page .serverlist .server:hover map,
+div.page .serverlist .server:hover players,
+div.page .serverlist .server:hover ping
+{
+	color: rgba(255, 255, 255, 0.72);
+}
+
+div.page .serverlist .empty
+{
+	color: rgba(255, 255, 255, 0.3);
+}
+
+div.page .serverlist .empty players
+{
+	color: rgba(240, 160, 160, 0.7);
+}
+
+div.page .serverlist .missingmap map
+{
+	color: #ff9b9b;
+}
+
+div.page .serverlist name .favbutton
+{
+	vertical-align: middle;
+	-webkit-transition: -webkit-transform 0.16s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.16s ease;
+	transition: transform 0.16s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.16s ease;
+}
+
+div.page .serverlist name .favbutton:hover
+{
+	-webkit-transform: scale(1.25);
+	transform: scale(1.25);
+}
+
+div.page .serverlist name tag
+{
+	padding: 1px 5px;
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 2px;
+	color: rgba(255, 255, 255, 0.7);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 8px;
+	font-weight: normal;
+	letter-spacing: 0.06em;
+	text-transform: lowercase;
+}
+
+div.page .serverlist name tag.future
+{
+	background: rgba(255, 255, 255, 0.85);
+	color: #000;
+}
+
+div.page .serverinfo
+{
+	padding: 14px;
+	background: rgba(8, 8, 12, 0.55) !important;
+	border: none;
+	border-radius: 3px;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	color: rgba(255, 255, 255, 0.72);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	-webkit-animation: fx-slide-right 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	animation: fx-slide-right 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+div.page .serverinfo name
+{
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 14px;
+	font-weight: normal;
+	letter-spacing: 0.04em;
+	line-height: 1.3;
+	color: rgba(255, 255, 255, 0.95);
+}
+
+div.page .serverinfo address
+{
+	display: block;
+	margin-top: 2px;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 10px;
+	letter-spacing: 0.06em;
+	color: rgba(255, 255, 255, 0.35);
+}
+
+div.page .serverinfo .closebtn
+{
+	top: 8px;
+	right: 8px;
+	width: 20px;
+	height: 20px;
+	background-color: rgba(255, 255, 255, 0.08);
+	background-size: 12px;
+	border-radius: 2px;
+	opacity: 0.6;
+	-webkit-transition: opacity 0.16s ease, background-color 0.16s ease, -webkit-transform 0.2s ease;
+	transition: opacity 0.16s ease, background-color 0.16s ease, transform 0.2s ease;
+}
+
+div.page .serverinfo .closebtn:hover
+{
+	background-color: rgba(255, 255, 255, 0.2);
+	opacity: 1;
+	-webkit-transform: rotate(90deg);
+	transform: rotate(90deg);
+}
+
+div.page .serverinfo players
+{
+	background-color: rgba(0, 0, 0, 0.35);
+	border: none;
+	border-radius: 2px;
+}
+
+div.page .serverinfo players table
+{
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace !important;
+	font-size: 10px !important;
+	border-collapse: collapse;
+}
+
+div.page .serverinfo players tr
+{
+	-webkit-transition: background-color 0.12s ease;
+	transition: background-color 0.12s ease;
+}
+
+div.page .serverinfo players tr:hover
+{
+	background-color: rgba(255, 255, 255, 0.05);
+}
+
+div.page .serverinfo players td
+{
+	padding: 3px 4px;
+	color: rgba(255, 255, 255, 0.65);
+}
+
+div.page .serverinfo footer input[type=password]
+{
+	padding: 5px 7px;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.05);
+	border: none;
+	border-radius: 2px;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+	outline: none;
+	color: #fff;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	-webkit-transition: background-color 0.18s ease, box-shadow 0.18s ease;
+	transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+div.page .serverinfo footer input[type=password]:focus
+{
+	background: rgba(255, 255, 255, 0.09);
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+div.page .serverinfo footer input[type=checkbox]
+{
+	vertical-align: middle;
+	margin-right: 3px;
+	cursor: pointer;
+	accent-color: #e8e8e8;
+}
+
+div.page .serverinfo footer label
+{
+	color: rgba(255, 255, 255, 0.55);
+	font-size: 10px;
+	cursor: pointer;
+	-webkit-transition: color 0.15s ease;
+	transition: color 0.15s ease;
+}
+
+div.page .serverinfo footer label:hover
+{
+	color: #fff;
+}
+
+div.page .serverinfo button
+{
+	width: 100%;
+	margin-top: 4px;
+	font-size: 13px !important;
+}
+
+body.tab-page div.page .btn-primary
+{
+	position: relative;
+	overflow: hidden;
+	padding: 10px 14px;
+	background: rgba(255, 255, 255, 0.92);
+	background-image: none;
+	border: none;
+	border-radius: 2px;
+	box-shadow: none;
+	color: #000;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	font-weight: normal;
+	letter-spacing: 0.16em;
+	text-transform: lowercase;
+	text-shadow: none;
+	cursor: pointer;
+	-webkit-transition: background-color 0.18s ease, box-shadow 0.2s ease, -webkit-transform 0.12s ease;
+	transition: background-color 0.18s ease, box-shadow 0.2s ease, transform 0.12s ease;
+}
+
+body.tab-page div.page .btn-primary:hover
+{
+	background-color: #fff;
+	background-image: none;
+	box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+	-webkit-transform: translateY(-1px);
+	transform: translateY(-1px);
+}
+
+body.tab-page div.page .btn-primary:active
+{
+	-webkit-transform: translateY(0) scale(0.985);
+	transform: translateY(0) scale(0.985);
+}
+
+body.tab-page div.page .btn-primary-disabled
+{
+	padding: 10px 14px;
+	background: rgba(255, 255, 255, 0.1);
+	background-image: none;
+	border: none;
+	border-radius: 2px;
+	box-shadow: none;
+	color: rgba(255, 255, 255, 0.3);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: lowercase;
+	text-shadow: none;
+	cursor: default;
+}
+
+body.tab-page #NavBar
+{
+	opacity: 0.5;
+	-webkit-transition: opacity 0.25s ease;
+	transition: opacity 0.25s ease;
+}
+
+body.tab-page #NavBar:hover
+{
+	opacity: 1;
+}
+
+body.tab-page #NavBar .button
+{
+	background-color: rgba(8, 8, 12, 0.35);
+	border: none;
+	border-radius: 2px;
+	color: rgba(255, 255, 255, 0.75);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-weight: normal;
+	letter-spacing: 0.08em;
+	text-shadow: 1px 1px 0 #000;
+	-webkit-transition: background-color 0.18s ease, color 0.18s ease, -webkit-transform 0.18s ease;
+	transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+body.tab-page #NavBar .button:hover
+{
+	background-color: rgba(255, 255, 255, 0.12);
+	border-color: transparent;
+	box-shadow: none;
+	color: #fff;
+	-webkit-transform: translateY(-1px);
+	transform: translateY(-1px);
+}
+
+body.tab-page #NavBar .button img
+{
+	opacity: 0.8;
+	-webkit-transition: opacity 0.18s ease;
+	transition: opacity 0.18s ease;
+}
+
+body.tab-page #NavBar .button:hover img
+{
+	opacity: 1;
+}
+
+body.tab-page #NavBar .button SPAN,
+body.tab-page UL.gamemode_list LI SPAN,
+body.tab-page UL.language_list LI SPAN
+{
+	color: inherit;
+}
+
+body.tab-page UL.popup
+{
+	background-color: rgba(8, 8, 12, 0.92);
+	border: none;
+	border-radius: 3px;
+	box-shadow: 0 16px 50px rgba(0, 0, 0, 0.65);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+}
+
+body.tab-page UL.popup LI
+{
+	background-color: rgba(255, 255, 255, 0.04);
+	border: none;
+	border-radius: 2px;
+	color: rgba(255, 255, 255, 0.75);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	font-weight: normal;
+	-webkit-transition: background-color 0.15s ease, color 0.15s ease;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+body.tab-page UL.popup LI:hover
+{
+	background-color: rgba(255, 255, 255, 0.12);
+	color: #fff;
+}
+
+body.tab-page UL.popup HR
+{
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.tab-page ::-webkit-scrollbar
+{
+	width: 6px;
+	height: 6px;
+	background-color: transparent;
+}
+
+body.tab-page ::-webkit-scrollbar-track
+{
+	background-color: transparent;
+}
+
+body.tab-page ::-webkit-scrollbar-thumb
+{
+	background-color: rgba(255, 255, 255, 0.14);
+	border-radius: 3px;
+}
+
+body.tab-page ::-webkit-scrollbar-thumb:hover
+{
+	background-color: rgba(255, 255, 255, 0.28);
+}
+
+@media screen and (max-width: 1024px)
+{
+	div.page div.options
+	{
+		padding-left: 14px;
+		padding-right: 8px;
+	}
+}
+
+@media screen and (max-width: 640px)
+{
+	div.page div.options
+	{
+		padding: 16px 8px 64px 10px;
+	}
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist.icons
+{
+	left: 16px;
+	right: 256px;
+	top: 16px;
+	bottom: 16px;
+	padding: 14px;
+	background-color: rgba(8, 8, 12, 0.38) !important;
+	border: none;
+	border-radius: 3px;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	color: rgba(255, 255, 255, 0.7);
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls
+{
+	left: 12px;
+	top: 14px;
+	bottom: 12px;
+	width: 180px;
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls UL
+{
+	bottom: 40px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category
+{
+	position: relative;
+	height: 28px;
+	margin: 0 0 2px 0;
+	padding: 0;
+	overflow: hidden;
+	background-color: transparent;
+	border: none;
+	border-radius: 2px;
+	color: rgba(255, 255, 255, 0.5);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	font-weight: normal;
+	letter-spacing: 0.06em;
+	cursor: pointer;
+	-webkit-transition: background-color 0.16s ease, color 0.16s ease;
+	transition: background-color 0.16s ease, color 0.16s ease;
+	-webkit-animation: fx-sub 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	animation: fx-sub 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category:nth-child(2) { -webkit-animation-delay: 0.03s; animation-delay: 0.03s; }
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category:nth-child(3) { -webkit-animation-delay: 0.06s; animation-delay: 0.06s; }
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category:nth-child(4) { -webkit-animation-delay: 0.09s; animation-delay: 0.09s; }
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category:nth-child(5) { -webkit-animation-delay: 0.12s; animation-delay: 0.12s; }
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category:nth-child(6) { -webkit-animation-delay: 0.15s; animation-delay: 0.15s; }
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category:before
+{
+	content: ">";
+	position: absolute;
+	left: 6px;
+	top: 7px;
+	opacity: 0;
+	color: #fff;
+	-webkit-transform: translateX(-4px);
+	transform: translateX(-4px);
+	-webkit-transition: opacity 0.16s ease, -webkit-transform 0.18s ease;
+	transition: opacity 0.16s ease, transform 0.18s ease;
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category:hover
+{
+	background-color: rgba(255, 255, 255, 0.06);
+	color: rgba(255, 255, 255, 0.95);
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category:hover:before,
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category.active:before
+{
+	opacity: 1;
+	-webkit-transform: translateX(0);
+	transform: translateX(0);
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category.active
+{
+	background-color: rgba(255, 255, 255, 0.1);
+	color: #fff;
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category .name
+{
+	left: 16px;
+	top: 7px;
+	right: 38px;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls LI.category .count
+{
+	float: right;
+	margin: 5px 4px;
+	padding: 1px 5px;
+	background-color: rgba(255, 255, 255, 0.08);
+	border-radius: 2px;
+	color: rgba(255, 255, 255, 0.45);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 9px;
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls .search
+{
+	width: 100%;
+	padding: 6px 8px;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	background-color: rgba(255, 255, 255, 0.05);
+	border: none;
+	border-radius: 2px;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+	outline: none;
+	color: #fff;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	-webkit-transition: background-color 0.18s ease, box-shadow 0.18s ease;
+	transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .controls .search:focus
+{
+	background-color: rgba(255, 255, 255, 0.09);
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+div.page[ng-controller="ControllerNewGame"] .maplist .scrollable
+{
+	left: 204px !important;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	padding: 2px 6px 12px 4px;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category
+{
+	margin: 0 0 8px 0;
+	padding: 0;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI:first-child
+{
+	padding: 4px 4px 12px 4px;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 17px;
+	font-weight: normal;
+	letter-spacing: 0.18em;
+	color: rgba(255, 255, 255, 0.9);
+	text-shadow: 1px 1px 0 #000;
+	text-transform: lowercase;
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI:first-child small
+{
+	margin-left: 6px;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 10px;
+	letter-spacing: 0.1em;
+	color: rgba(255, 255, 255, 0.35);
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon
+{
+	position: relative;
+	width: 128px;
+	padding: 6px 6px 8px 6px;
+	margin: 2px;
+	text-align: center;
+	vertical-align: top;
+	overflow: hidden;
+	background-color: transparent;
+	border: none;
+	border-radius: 2px;
+	color: rgba(255, 255, 255, 0.55);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 10px;
+	letter-spacing: 0.04em;
+	cursor: pointer;
+	-webkit-transition: background-color 0.2s ease, color 0.2s ease, -webkit-transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+	transition: background-color 0.2s ease, color 0.2s ease, transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+	-webkit-animation: fx-rise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	animation: fx-rise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon:nth-child(2) { -webkit-animation-delay: 0.03s; animation-delay: 0.03s; }
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon:nth-child(3) { -webkit-animation-delay: 0.06s; animation-delay: 0.06s; }
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon:nth-child(4) { -webkit-animation-delay: 0.09s; animation-delay: 0.09s; }
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon:nth-child(5) { -webkit-animation-delay: 0.12s; animation-delay: 0.12s; }
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon:nth-child(6) { -webkit-animation-delay: 0.15s; animation-delay: 0.15s; }
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon:nth-child(7) { -webkit-animation-delay: 0.18s; animation-delay: 0.18s; }
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon:hover
+{
+	background-color: rgba(255, 255, 255, 0.06);
+	color: #fff;
+	-webkit-transform: translateY(-5px);
+	transform: translateY(-5px);
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon:active
+{
+	-webkit-transform: translateY(-2px) scale(0.98);
+	transform: translateY(-2px) scale(0.98);
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon.selected
+{
+	background-color: rgba(255, 255, 255, 0.1) !important;
+	border-color: transparent;
+	color: #fff;
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon.selected span:before
+{
+	content: "> ";
+	opacity: 0.8;
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon IMG.thumbnail
+{
+	display: block;
+	margin: 0 auto 6px auto;
+	width: 128px;
+	height: 128px;
+	border-radius: 2px;
+	-webkit-transition: -webkit-transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+	transition: transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon:hover IMG.thumbnail
+{
+	-webkit-transform: scale(1.05);
+	transform: scale(1.05);
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon.selected IMG.thumbnail
+{
+	box-shadow: 0 10px 28px rgba(255, 255, 255, 0.08);
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon IMG.favtoggle
+{
+	top: 10px;
+	right: 10px;
+	border-radius: 2px;
+	opacity: 0;
+	-webkit-transform: scale(0.7);
+	transform: scale(0.7);
+	-webkit-transition: opacity 0.18s ease, -webkit-transform 0.18s cubic-bezier(0.2, 1.4, 0.4, 1);
+	transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon:hover IMG.favtoggle,
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon.favmap IMG.favtoggle
+{
+	visibility: visible;
+	opacity: 1;
+	-webkit-transform: scale(1);
+	transform: scale(1);
+}
+
+div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon:hover IMG.favtoggle:hover
+{
+	-webkit-transform: scale(1.2);
+	transform: scale(1.2);
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings
+{
+	right: 16px;
+	top: 16px;
+	width: 226px;
+	bottom: 16px;
+	background-color: rgba(8, 8, 12, 0.38) !important;
+	border: none;
+	border-radius: 3px;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	color: rgba(255, 255, 255, 0.7);
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .dropdown
+{
+	margin: 12px !important;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .dropdown .label
+{
+	height: 30px;
+	padding: 0 10px;
+	line-height: 30px;
+	background: rgba(255, 255, 255, 0.06);
+	background-image: none;
+	border: none;
+	border-radius: 2px;
+	color: rgba(255, 255, 255, 0.85);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	font-weight: normal;
+	letter-spacing: 0.06em;
+	-webkit-transition: background-color 0.16s ease, color 0.16s ease;
+	transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .dropdown .label:hover
+{
+	background-color: rgba(255, 255, 255, 0.12);
+	color: #fff;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .dropdown .caret
+{
+	margin-top: 12px;
+	border-top-color: rgba(255, 255, 255, 0.6);
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .dropdown .contents
+{
+	top: 33px;
+	overflow: hidden;
+	background-color: rgba(8, 8, 12, 0.96);
+	border: none;
+	border-radius: 2px;
+	box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+	color: rgba(255, 255, 255, 0.72);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .dropdown .contents div
+{
+	padding: 7px 12px;
+	-webkit-transition: background-color 0.14s ease, color 0.14s ease;
+	transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .dropdown .contents div:hover
+{
+	background-color: rgba(255, 255, 255, 0.1);
+	color: #fff;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .scrollable
+{
+	top: 32px;
+	bottom: 80px;
+	margin: 10px;
+	margin-right: 0;
+	padding-right: 4px;
+	overflow-y: auto;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .control
+{
+	margin-top: 10px;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .control LABEL
+{
+	color: rgba(255, 255, 255, 0.45);
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 10px;
+	letter-spacing: 0.05em;
+	cursor: pointer;
+	-webkit-transition: color 0.15s ease;
+	transition: color 0.15s ease;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .control LABEL:hover
+{
+	color: rgba(255, 255, 255, 0.8);
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .control input[type=checkbox]
+{
+	vertical-align: middle;
+	cursor: pointer;
+	accent-color: #e8e8e8;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .control input[type=text]
+{
+	width: 100%;
+	padding: 5px 7px;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	background-color: rgba(255, 255, 255, 0.05);
+	border: none;
+	border-radius: 2px;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+	outline: none;
+	color: #fff;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 11px;
+	-webkit-transition: background-color 0.18s ease, box-shadow 0.18s ease;
+	transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .control input[type=text]:focus
+{
+	background-color: rgba(255, 255, 255, 0.09);
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings .control-numeric input[type=text]
+{
+	float: right;
+	width: 50px;
+	height: auto;
+	padding: 3px 6px;
+	text-align: center;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings bottom button
+{
+	position: relative;
+	left: 8px;
+	right: 8px;
+	bottom: 8px;
+	width: calc(100% - 36px);
+	margin: 10px;
+	padding: 12px 10px;
+	overflow: hidden;
+	background: rgba(255, 255, 255, 0.92);
+	background-image: none;
+	border: none;
+	border-radius: 2px;
+	box-shadow: none;
+	color: #000;
+	font-family: "DejaVu Sans Mono", "Courier New", Courier, monospace;
+	font-size: 12px !important;
+	font-weight: normal;
+	letter-spacing: 0.2em;
+	text-transform: lowercase;
+	text-shadow: none;
+	cursor: pointer;
+	-webkit-transition: background-color 0.18s ease, box-shadow 0.2s ease, -webkit-transform 0.14s ease;
+	transition: background-color 0.18s ease, box-shadow 0.2s ease, transform 0.14s ease;
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings bottom button:hover
+{
+	background-color: #fff;
+	background-image: none;
+	box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+	-webkit-transform: translateY(-2px);
+	transform: translateY(-2px);
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings bottom button:active
+{
+	-webkit-transform: translateY(0) scale(0.985);
+	transform: translateY(0) scale(0.985);
+}
+
+div.page[ng-controller="ControllerNewGame"] gamesettings bottom button.btn-primary .fx-ripple
+{
+	background: rgba(0, 0, 0, 0.22);
+}
+
+@media screen and (max-width: 1024px)
+{
+	div.page[ng-controller="ControllerNewGame"] .maplist .controls
+	{
+		width: 160px;
+	}
+
+	div.page[ng-controller="ControllerNewGame"] .maplist .scrollable
+	{
+		left: 176px !important;
+	}
+}
+
+@media screen and (max-width: 800px)
+{
+	div.page[ng-controller="ControllerNewGame"] .maplist.icons
+	{
+		right: 210px;
+	}
+
+	div.page[ng-controller="ControllerNewGame"] gamesettings
+	{
+		width: 190px;
+	}
+
+	div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon
+	{
+		width: 104px;
+	}
+
+	div.page[ng-controller="ControllerNewGame"] UL.category LI.mapicon IMG.thumbnail
+	{
+		width: 104px;
+		height: 104px;
+	}
+}

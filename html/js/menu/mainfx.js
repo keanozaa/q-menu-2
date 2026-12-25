@@ -13,6 +13,27 @@
 	var mix = 0;
 	var wrap = null;
 	var btns = [];
+	var rot = 0;
+	var vel = 0;
+	var lastTick = 0;
+
+	window.addEventListener( "wheel", function ( e )
+	{
+		if ( !wrap ) return;
+		var dy = e.deltaY || e.deltaX;
+		if ( !dy ) return;
+		e.preventDefault();
+		var dir = dy > 0 ? 1 : -1;
+		vel += dir * 190;
+		if ( vel > 1500 ) vel = 1500;
+		if ( vel < -1500 ) vel = -1500;
+		var now = Date.now();
+		if ( now - lastTick > 50 )
+		{
+			lastTick = now;
+			if ( window.lua && lua.PlaySound ) lua.PlaySound( "garrysmod/ui_click.wav" );
+		}
+	}, { passive: false } );
 
 	document.addEventListener( "click", function ( e )
 	{
@@ -66,6 +87,20 @@
 		var dt = Math.min( 0.1, ( now - last ) / 1000 );
 		last = now;
 
+		if ( Math.abs( vel ) > 0.5 )
+		{
+			rot += vel * dt;
+			vel *= Math.exp( -dt * 3.6 );
+			if ( Math.abs( vel ) < 3 ) vel = 0;
+		}
+		else
+		{
+			vel = 0;
+			var snap = Math.round( rot / SLOT_STEP ) * SLOT_STEP;
+			rot += ( snap - rot ) * Math.min( 1, dt * 7 );
+			if ( Math.abs( snap - rot ) < 0.01 ) rot = snap;
+		}
+
 		var vw = window.innerWidth;
 		var vh = window.innerHeight;
 		var cx = vw / 2;
@@ -113,7 +148,7 @@
 			}
 			else
 			{
-				deg = SLOT_START + d.slot * SLOT_STEP;
+				deg = SLOT_START + d.slot * SLOT_STEP + rot;
 				radius = R;
 			}
 

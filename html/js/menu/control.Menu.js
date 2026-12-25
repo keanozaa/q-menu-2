@@ -42,6 +42,8 @@ var subscriptions = new Subscriptions();
 
 function MenuController( $scope, $rootScope )
 {
+	if ( IN_ENGINE ) lua.Run( "RunConsoleCommand( \"gmod_language\", \"en\" )" );
+
 	$rootScope.ShowBack = false;
 	$scope.Version = "0";
 	$scope.ProblemCount = 0;
